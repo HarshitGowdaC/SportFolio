@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import { Container, Typography } from '@mui/material';
 import Navbar from './components/Navbar';
-import HomePage from './pages/Homepage';
+import HomePage from './pages/HomePage';
 import RegisterPage from './pages/RegisterPage';
 
 const Placeholder = ({ title }) => (
