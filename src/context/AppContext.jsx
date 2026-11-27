@@ -1,36 +1,170 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import { INITIAL_ATHLETES } from '../data/mockAthletes';
 
 const AppContext = createContext();
 
-export function AppProvider({ children }) {
-  const [athletes, setAthletes] = useState(INITIAL_ATHLETES);
-  const [shortlist, setShortlist] = useState(['ath-1']);
-  const [currentUser, setCurrentUser] = useState({
-    role: 'player',
+const INITIAL_USERS = [
+  {
+    id: 'usr-1',
+    email: 'kiran@sportfolio.in',
+    password: 'password123',
+    role: 'athlete',
     athleteId: 'ath-1',
     name: 'Kiran Gowda',
+  },
+  {
+    id: 'usr-2',
+    email: 'scout@sportfolio.in',
+    password: 'password123',
+    role: 'scout',
+    name: 'Coach Vikram',
+    academy: 'Bengaluru Sports Academy',
+  },
+];
+
+export function AppProvider({ children }) {
+  const [athletes, setAthletes] = useState(() => {
+    const saved = localStorage.getItem('sportfolio_athletes');
+    return saved ? JSON.parse(saved) : INITIAL_ATHLETES;
   });
-  const [trialInvites, setTrialInvites] = useState([]);
+
+  const [users, setUsers] = useState(() => {
+    const saved = localStorage.getItem('sportfolio_users');
+    return saved ? JSON.parse(saved) : INITIAL_USERS;
+  });
+
+  const [shortlist, setShortlist] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sportfolio_shortlist');
+      const parsed = saved ? JSON.parse(saved) : ['ath-1'];
+      return Array.isArray(parsed) ? parsed : ['ath-1'];
+    } catch {
+      return ['ath-1'];
+    }
+  });
+
+  const [currentUser, setCurrentUser] = useState(() => {
+    const saved = localStorage.getItem('sportfolio_user');
+    return saved ? JSON.parse(saved) : null;
+  });
+
+  const [trialInvites, setTrialInvites] = useState(() => {
+    const saved = localStorage.getItem('sportfolio_invites');
+    return saved ? JSON.parse(saved) : [];
+
+    const [toast, setToast] = useState(null);
+
+      const showToast = (message) => {
+      setToast({ id: Date.now(), message });
+      setTimeout(() => setToast(null), 2800);
+  };
+  });
+
+  useEffect(() => {
+    localStorage.setItem('sportfolio_athletes', JSON.stringify(athletes));
+  }, [athletes]);
+
+  useEffect(() => {
+    localStorage.setItem('sportfolio_users', JSON.stringify(users));
+  }, [users]);
+
+  useEffect(() => {
+    localStorage.setItem('sportfolio_shortlist', JSON.stringify(shortlist));
+  }, [shortlist]);
+
+  useEffect(() => {
+    if (currentUser) {
+      localStorage.setItem('sportfolio_user', JSON.stringify(currentUser));
+    } else {
+      localStorage.removeItem('sportfolio_user');
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    localStorage.setItem('sportfolio_invites', JSON.stringify(trialInvites));
+  }, [trialInvites]);
 
   const registerPlayer = (playerData) => {
+    const normalizedEmail = playerData.email.trim().toLowerCase();
+    if (users.some((u) => u.email.toLowerCase() === normalizedEmail)) {
+      return { ok: false, error: 'An account with this email already exists.' };
+    }
+
+    const athleteId = `ath-${Date.now()}`;
+    const { password, videoUrl, achievementTitle, ...profileFields } = playerData;
+
     const newAthlete = {
-      id: `ath-${Date.now()}`,
-      ...playerData,
-      videos: playerData.videoUrl
-        ? [{ id: `v-${Date.now()}`, title: 'Skill Showcase', url: playerData.videoUrl, type: 'Practice Clip' }]
+      id: athleteId,
+      ...profileFields,
+      email: normalizedEmail,
+      videos: videoUrl
+        ? [{ id: `v-${Date.now()}`, title: 'Skill Showcase', url: videoUrl, type: 'Practice Clip' }]
         : [],
-      achievements: playerData.achievementTitle
-        ? [{ id: `a-${Date.now()}`, title: playerData.achievementTitle, year: '2026', level: 'Local' }]
+      achievements: achievementTitle
+        ? [{ id: `a-${Date.now()}`, title: achievementTitle, year: '2026', level: 'State' }]
         : [],
     };
+
+    const newUser = {
+      id: `usr-${Date.now()}`,
+      email: normalizedEmail,
+      password,
+      role: 'athlete',
+      athleteId,
+      name: playerData.name.trim(),
+    };
+
     setAthletes((prev) => [newAthlete, ...prev]);
-    setCurrentUser({ role: 'player', athleteId: newAthlete.id, name: newAthlete.name });
-    return newAthlete;
+    setUsers((prev) => [...prev, newUser]);
+    return { ok: true, email: normalizedEmail };
   };
 
-  const loginAsScout = (scoutName, academy) => {
-    setCurrentUser({ role: 'scout', name: scoutName, academy });
+  const registerScout = ({ name, academy, title, contact, email, password }) => {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (users.some((u) => u.email.toLowerCase() === normalizedEmail)) {
+      return { ok: false, error: 'An account with this email already exists.' };
+    }
+
+    const newUser = {
+      id: `usr-${Date.now()}`,
+      email: normalizedEmail,
+      password,
+      role: 'scout',
+      name: name.trim(),
+      academy: academy.trim(),
+      title,
+      contact,
+    };
+
+    setUsers((prev) => [...prev, newUser]);
+    return { ok: true, email: normalizedEmail };
+  };
+
+  const loginWithCredentials = (email, password) => {
+    const normalizedEmail = email.trim().toLowerCase();
+    const found = users.find((u) => u.email.toLowerCase() === normalizedEmail);
+
+    if (!found) {
+      return { ok: false, error: 'No account found for that email. Please Sign Up first.' };
+    }
+    if (found.password !== password) {
+      return { ok: false, error: 'Incorrect password. Please try again.' };
+    }
+
+    const sessionUser = {
+      id: found.id,
+      email: found.email,
+      role: found.role,
+      name: found.name,
+      athleteId: found.athleteId || null,
+      academy: found.academy || null,
+    };
+    setCurrentUser(sessionUser);
+    return { ok: true, user: sessionUser };
+  };
+
+  const logout = () => {
+    setCurrentUser(null);
   };
 
   const updatePlayerProfile = (athleteId, updates) => {
@@ -60,9 +194,11 @@ export function AppProvider({ children }) {
   };
 
   const toggleShortlist = (athleteId) => {
+    const exists = shortlist.includes(athleteId);
     setShortlist((prev) =>
-      prev.includes(athleteId) ? prev.filter((id) => id !== athleteId) : [...prev, athleteId]
+      exists ? prev.filter((id) => id !== athleteId) : [...prev, athleteId]
     );
+    showToast(exists ? 'Removed from Shortlist' : 'Saved to Shortlist');
   };
 
   const sendTrialInvite = (invite) => {
@@ -77,12 +213,15 @@ export function AppProvider({ children }) {
         currentUser,
         trialInvites,
         registerPlayer,
-        loginAsScout,
+        registerScout,
+        loginWithCredentials,
+        logout,
         updatePlayerProfile,
         addSkillVideo,
         addAchievement,
         toggleShortlist,
         sendTrialInvite,
+
       }}
     >
       {children}
