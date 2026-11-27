@@ -8,7 +8,7 @@ import ToastBanner from './components/ToastBanner';
 import CursorAura from './components/CursorAura';
 import Interactive3DBackground from './components/Interactive3DBackground';
 import Navbar from './components/Navbar';
-import Footer from './components/footer';
+import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
 import HomePage from './pages/HomePage';
 import RegisterPage from './pages/RegisterPage';
