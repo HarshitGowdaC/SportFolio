@@ -4,7 +4,7 @@ import { Link as RouterLink } from 'react-router-dom';
 export default function Footer() {
   return (
     <Box
-      component="footer"
+      component="Footer"
       sx={{
         position: 'relative',
         zIndex: 2,
