@@ -100,7 +100,7 @@ export default function Navbar() {
           top: 0,
           left: 0,
           right: 0,
-          zIndex: 1300,
+          zIndex: 1100,
           pointerEvents: 'none',
           pt: isIsland ? 1.75 : 1,
           px: 2,
@@ -373,6 +373,7 @@ export default function Navbar() {
         open={mobileOpen}
         onClose={handleDrawerToggle}
         sx={{ display: { md: 'none' } }}
+        PaperProps={{ sx: { bgcolor: '#0D1322', backgroundImage: 'none' } }}
       >
         <Box
           sx={{ width: 260, pt: 2, bgcolor: '#0D1322', height: '100%', color: '#FFFFFF' }}
