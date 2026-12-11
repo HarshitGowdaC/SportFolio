@@ -14,7 +14,6 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import SouthIcon from '@mui/icons-material/South';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import VerifiedIcon from '@mui/icons-material/Verified';
 import { Link as RouterLink } from 'react-router-dom';
 import {
   motion,
@@ -484,17 +483,11 @@ export default function HomePage() {
                 <SpotlightCard dark>
                   <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 3 }}>
                     <Avatar sx={{ width: 58, height: 58, bgcolor: '#C6A75E', color: '#1F2A44', fontWeight: 800 }}>
-                      K
+                      <PersonAddIcon />
                     </Avatar>
                     <Box>
-                      <Stack direction="row" spacing={1} alignItems="center">
-                        <Typography variant="h5" fontWeight={700}>
-                          Kiran Gowda
-                        </Typography>
-                        <VerifiedIcon sx={{ color: '#C6A75E', fontSize: 20 }} />
-                      </Stack>
-                      <Typography variant="body2" sx={{ color: '#E8DCC8' }}>
-                        Kabaddi • Raider • Under-19
+                      <Typography variant="h5" fontWeight={700}>
+                        Athlete profile
                       </Typography>
                     </Box>
                   </Stack>
@@ -507,14 +500,13 @@ export default function HomePage() {
                     />
                     <Chip
                       icon={<EmojiEventsIcon sx={{ color: '#C6A75E !important' }} />}
-                      label="District Gold 2025"
+                      label="Tournament results"
                       sx={{ bgcolor: 'rgba(198,167,94,0.2)', color: '#C6A75E' }}
                     />
                   </Stack>
 
                   <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.78)', lineHeight: 1.7 }}>
-                    “State-level raider with 3 years of inter-taluk tournament
-                    experience—open to academy trials.”
+                    Share your match highlights and tournament results with scouts.
                   </Typography>
                 </SpotlightCard>
               </motion.div>

@@ -1,17 +1,10 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { INITIAL_ATHLETES } from '../data/mockAthletes';
 
 const AppContext = createContext();
 
+const removedDemoAthleteIds = new Set(['ath-1', 'ath-2', 'ath-3', 'ath-4']);
+
 const INITIAL_USERS = [
-  {
-    id: 'usr-1',
-    email: 'kiran@sportfolio.in',
-    password: 'password123',
-    role: 'athlete',
-    athleteId: 'ath-1',
-    name: 'Kiran Gowda',
-  },
   {
     id: 'usr-2',
     email: 'scout@sportfolio.in',
@@ -25,32 +18,36 @@ const INITIAL_USERS = [
 export function AppProvider({ children }) {
   const [athletes, setAthletes] = useState(() => {
     const saved = localStorage.getItem('sportfolio_athletes');
-    return saved ? JSON.parse(saved) : INITIAL_ATHLETES;
+    const profiles = saved ? JSON.parse(saved) : [];
+    return profiles.filter(({ id }) => !removedDemoAthleteIds.has(id));
   });
 
   const [users, setUsers] = useState(() => {
     const saved = localStorage.getItem('sportfolio_users');
-    return saved ? JSON.parse(saved) : INITIAL_USERS;
+    const accounts = saved ? JSON.parse(saved) : INITIAL_USERS;
+    return accounts.filter(({ athleteId }) => !removedDemoAthleteIds.has(athleteId));
   });
 
   const [shortlist, setShortlist] = useState(() => {
     try {
       const saved = localStorage.getItem('sportfolio_shortlist');
-      const parsed = saved ? JSON.parse(saved) : ['ath-1'];
-      return Array.isArray(parsed) ? parsed : ['ath-1'];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed.filter((id) => !removedDemoAthleteIds.has(id)) : [];
     } catch {
-      return ['ath-1'];
+      return [];
     }
   });
 
   const [currentUser, setCurrentUser] = useState(() => {
     const saved = localStorage.getItem('sportfolio_user');
-    return saved ? JSON.parse(saved) : null;
+    const user = saved ? JSON.parse(saved) : null;
+    return removedDemoAthleteIds.has(user?.athleteId) ? null : user;
   });
 
   const [trialInvites, setTrialInvites] = useState(() => {
     const saved = localStorage.getItem('sportfolio_invites');
-    return saved ? JSON.parse(saved) : [];
+    const invites = saved ? JSON.parse(saved) : [];
+    return invites.filter(({ athleteId }) => !removedDemoAthleteIds.has(athleteId));
 
     const [toast, setToast] = useState(null);
 

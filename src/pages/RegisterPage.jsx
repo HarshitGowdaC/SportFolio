@@ -513,8 +513,7 @@ export default function RegisterPage() {
                         Sign In
                       </Button>
                       <Typography variant="caption" sx={{ color: 'rgba(232,220,200,0.58)' }}>
-                        Demo accounts — Athlete: <strong>kiran@sportfolio.in</strong> • Scout:{' '}
-                        <strong>scout@sportfolio.in</strong> (password: <strong>password123</strong>)
+                        Demo scout account: <strong>scout@sportfolio.in</strong> (password: <strong>password123</strong>)
                       </Typography>
                     </Stack>
                   </motion.form>
