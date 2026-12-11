@@ -16,7 +16,7 @@ import DashboardPage from './pages/DashboardPage';
 import DiscoverPage from './pages/DiscoverPage';
 import AthleteDetailPage from './pages/AthleteDetailPage';
 import ShortlistPage from './pages/ShortlistPage';
-
+import FirebaseBackend from './sportfolio-firebase/FirebaseBackend.jsx';
 export default function App() {
   const location = useLocation();
 
@@ -63,6 +63,7 @@ export default function App() {
       <Box sx={{ position: 'relative', zIndex: 2, flex: 1 }}>
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
+          <Route path="/firebase/*" element={<FirebaseBackend />} />
             <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
             <Route path="/discover" element={<PageTransition><DiscoverPage /></PageTransition>} />
             <Route path="/dashboard" element={<PageTransition><DashboardPage /></PageTransition>} />
