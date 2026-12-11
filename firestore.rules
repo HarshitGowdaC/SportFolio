@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function mine(uid) { return signedIn() && request.auth.uid == uid; }
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function admin() { return signedIn() && me().role == 'admin'; }
+    function athlete() { return signedIn() && me().role == 'athlete'; }
+    function scout() {
+      return signedIn() && me().role == 'scout' && me().verified == true;
+    }
+    function published(uid) {
+      return get(/databases/$(database)/documents/athletes/$(uid)).data.published == true;
+    }
+    function text(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+    function fields(data, names) {
+      return data.keys().hasAll(names) && data.keys().hasOnly(names);
+    }
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+    function videoLink(value) {
+      return value is string
+        && value.matches('https://www[.]youtube[.]com/watch[?]v=[A-Za-z0-9_-]{11}');
+    }
+    function validVideos(videos) {
+      return videos is list && videos.size() <= 3
+        && (videos.size() < 1 || videoLink(videos[0]))
+        && (videos.size() < 2 || videoLink(videos[1]))
+        && (videos.size() < 3 || videoLink(videos[2]));
+    }
+    function validProfile(data) {
+      return fields(data, ['name', 'sport', 'district', 'state', 'ageGroup',
+                            'bio', 'videoUrls', 'published', 'guardianConsent'])
+        && text(data.name, 1, 80) && text(data.sport, 1, 60)
+        && text(data.district, 1, 80) && text(data.state, 1, 80)
+        && data.ageGroup in ['U14', 'U16', 'U18', '18+']
+        && text(data.bio, 0, 1000) && validVideos(data.videoUrls)
+        && data.published is bool && data.guardianConsent is bool
+        && (!data.published || data.guardianConsent);
+    }
+    function contactReady(uid) {
+      let contact = get(/databases/$(database)/documents/athleteContact/$(uid)).data;
+      return contact.guardianName.size() > 0 && contact.guardianPhone.size() > 0;
+    }
+    function accepted(uid) {
+      let requestId = request.auth.uid + '_' + uid;
+      return get(/databases/$(database)/documents/contactRequests/$(requestId)).data.status
+        == 'accepted';
+    }
+    function participant(data) {
+      return signedIn()
+        && (data.athleteId == request.auth.uid || data.scoutId == request.auth.uid);
+    }
+
+    match /users/{uid} {
+      allow get: if mine(uid) || admin();
+      allow list: if admin();
+      allow create: if mine(uid)
+        && fields(request.resource.data, ['name', 'role', 'verified'])
+        && text(request.resource.data.name, 1, 80)
+        && request.resource.data.role in ['athlete', 'scout']
+        && request.resource.data.verified == false;
+      allow update: if (mine(uid) && changed().hasOnly(['name'])
+          && text(request.resource.data.name, 1, 80))
+        || (admin() && resource.data.role == 'scout'
+          && changed().hasOnly(['verified'])
+          && request.resource.data.verified is bool);
+
+      match /shortlist/{athleteId} {
+        allow read, delete: if mine(uid) && scout();
+        allow create: if mine(uid) && scout() && published(athleteId)
+          && fields(request.resource.data, ['savedAt'])
+          && request.resource.data.savedAt == request.time;
+      }
+    }
+
+    match /athletes/{uid} {
+      allow get: if mine(uid) || admin() || (scout() && resource.data.published == true);
+      allow list: if admin() || (scout() && resource.data.published == true);
+      allow create, update: if mine(uid) && athlete() && validProfile(request.resource.data);
+    }
+
+    match /athletePrivate/{uid} {
+      allow get: if mine(uid) || admin();
+      allow create, update: if mine(uid) && athlete()
+        && fields(request.resource.data, ['phone', 'dob'])
+        && text(request.resource.data.phone, 0, 24)
+        && request.resource.data.dob is string
+        && (request.resource.data.dob == ''
+          || request.resource.data.dob.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'));
+    }
+
+    match /athleteContact/{uid} {
+      allow get: if mine(uid) || admin() || (scout() && published(uid) && accepted(uid));
+      allow create, update: if mine(uid) && athlete()
+        && fields(request.resource.data, ['guardianName', 'guardianPhone'])
+        && text(request.resource.data.guardianName, 0, 80)
+        && text(request.resource.data.guardianPhone, 0, 24);
+    }
+
+    match /contactRequests/{id} {
+      allow get: if admin() || participant(resource.data);
+      allow list: if admin() || participant(resource.data);
+      allow create: if scout()
+        && fields(request.resource.data, ['scoutId', 'athleteId', 'scoutName', 'message', 'status'])
+        && request.resource.data.scoutId == request.auth.uid
+        && request.resource.data.athleteId is string
+        && request.resource.data.athleteId.matches('[A-Za-z0-9]{1,128}')
+        && id == request.auth.uid + '_' + request.resource.data.athleteId
+        && request.resource.data.scoutName == me().name
+        && text(request.resource.data.message, 1, 350)
+        && request.resource.data.status == 'pending'
+        && published(request.resource.data.athleteId);
+      allow update: if athlete() && mine(resource.data.athleteId)
+        && changed().hasOnly(['status'])
+        && ((resource.data.status == 'pending'
+          && (request.resource.data.status == 'declined'
+            || (request.resource.data.status == 'accepted'
+              && published(resource.data.athleteId) && contactReady(resource.data.athleteId))))
+          || (resource.data.status == 'accepted' && request.resource.data.status == 'declined'));
+    }
+  }
+}
