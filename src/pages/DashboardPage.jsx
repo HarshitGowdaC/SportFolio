@@ -29,31 +29,31 @@ import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
 import { Link as RouterLink } from 'react-router-dom';
-import { useAppContext } from '../context/AppContext';
-import { STATES, STATES_AND_DISTRICTS } from '../data/mockAthletes';
+import { useAppContext } from '../context/useAppContext';
+import { STATES, STATES_AND_DISTRICTS } from '../data/sportCatalog';
 import SpotlightCard from '../components/SpotlightCard';
 
 const VIDEO_TYPES = ['Practice Clip', 'Match Highlights', 'Competition Footage'];
 const ACHIEVEMENT_LEVELS = ['Local', 'District', 'Zonal', 'State', 'National'];
 
 const dialogPaperSx = {
-  bgcolor: '#0D1322',
-  color: '#FFFFFF',
+  bgcolor: 'var(--sf-paper)',
+  color: 'var(--sf-ink)',
   border: '1px solid rgba(198, 167, 94, 0.3)',
 };
 
 const fieldSx = {
   '& .MuiOutlinedInput-root': {
-    color: '#FFFFFF',
-    bgcolor: 'rgba(255, 255, 255, 0.04)',
+    color: 'var(--sf-ink)',
+    bgcolor: 'rgb(var(--sf-wash-rgb) / 0.04)',
     borderRadius: 2,
     '& fieldset': { borderColor: 'rgba(198, 167, 94, 0.25)' },
     '&:hover fieldset': { borderColor: 'rgba(198, 167, 94, 0.55)' },
-    '&.Mui-focused fieldset': { borderColor: '#C6A75E' },
+    '&.Mui-focused fieldset': { borderColor: 'var(--sf-accent)' },
   },
-  '& .MuiInputLabel-root': { color: 'rgba(232, 220, 200, 0.72)' },
-  '& .MuiInputLabel-root.Mui-focused': { color: '#C6A75E' },
-  '& .MuiSelect-icon': { color: '#C6A75E' },
+  '& .MuiInputLabel-root': { color: 'var(--sf-muted)' },
+  '& .MuiInputLabel-root.Mui-focused': { color: 'var(--sf-accent)' },
+  '& .MuiSelect-icon': { color: 'var(--sf-accent)' },
 };
 
 export default function DashboardPage() {
@@ -103,16 +103,16 @@ export default function DashboardPage() {
 
   if (!currentUser || !athlete) {
     return (
-      <Box sx={{ position: 'relative', minHeight: '85vh', display: 'flex', alignItems: 'center', color: '#FFFFFF' }}>
+      <Box sx={{ position: 'relative', minHeight: '85vh', display: 'flex', alignItems: 'center', color: 'var(--sf-ink)' }}>
         <Container maxWidth="sm">
           <SpotlightCard dark sx={{ textAlign: 'center', py: 5 }}>
-            <LockOutlinedIcon sx={{ fontSize: 42, color: '#C6A75E', mb: 2 }} />
+            <LockOutlinedIcon sx={{ fontSize: 42, color: 'var(--sf-accent)', mb: 2 }} />
             <Typography variant="h4" gutterBottom>
               {currentUser?.role === 'scout'
                 ? 'Scout Account Active'
                 : 'Sign In to Access Your Dashboard'}
             </Typography>
-            <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.75)', mb: 3.5 }}>
+            <Typography variant="body2" sx={{ color: 'var(--sf-muted)', mb: 3.5 }}>
               {currentUser?.role === 'scout'
                 ? 'You are signed in as a Scout. Visit Discover Talent to browse athletes, or sign in with an athlete account.'
                 : 'Sign in with your athlete account (or create one) to manage your videos, achievements, and profile.'}
@@ -208,7 +208,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <Box sx={{ position: 'relative', minHeight: '100vh', color: '#FFFFFF', py: 5 }}>
+    <Box sx={{ position: 'relative', minHeight: '100vh', color: 'var(--sf-ink)', py: 5 }}>
       <Container maxWidth="lg">
         {/* Profile Header Card */}
         <SpotlightCard dark sx={{ mb: 4 }}>
@@ -254,7 +254,7 @@ export default function DashboardPage() {
                     bottom: -2,
                     right: -2,
                     bgcolor: '#1F2A44',
-                    color: '#C6A75E',
+                    color: '#DEC68B',
                     border: '1px solid #C6A75E',
                     '&:hover': { bgcolor: '#131A2B' },
                   }}
@@ -276,27 +276,27 @@ export default function DashboardPage() {
                   <Chip
                     label={athlete.ageGroup}
                     size="small"
-                    sx={{ bgcolor: 'rgba(232, 220, 200, 0.14)', color: '#E8DCC8' }}
+                    sx={{ bgcolor: 'rgb(var(--sf-copy-rgb) / 0.14)', color: 'var(--sf-copy)' }}
                   />
                 </Stack>
-                <Typography variant="body1" sx={{ color: '#E8DCC8', mt: 0.5 }}>
+                <Typography variant="body1" sx={{ color: 'var(--sf-copy)', mt: 0.5 }}>
                   {athlete.position || 'Athlete'} • Age {athlete.age}
                 </Typography>
-                <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mt: 1, color: 'rgba(232,220,200,0.8)' }}>
-                  <LocationOnIcon fontSize="small" sx={{ color: '#C6A75E' }} />
+                <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mt: 1, color: 'var(--sf-soft-copy)' }}>
+                  <LocationOnIcon fontSize="small" sx={{ color: 'var(--sf-accent)' }} />
                   <Typography variant="body2">
                     {athlete.village}, {athlete.district}
                     {athlete.state ? `, ${athlete.state}` : ''}
                   </Typography>
                   {athlete.consentForContact && (
                     <Chip
-                      icon={<CheckCircleIcon sx={{ color: '#C6A75E !important' }} />}
+                      icon={<CheckCircleIcon sx={{ color: 'var(--sf-accent) !important' }} />}
                       label="Open to Trial Invites"
                       size="small"
                       sx={{
                         ml: 1,
                         bgcolor: 'rgba(198, 167, 94, 0.16)',
-                        color: '#E8DCC8',
+                        color: 'var(--sf-copy)',
                         border: '1px solid rgba(198, 167, 94, 0.45)',
                       }}
                     />
@@ -319,10 +319,10 @@ export default function DashboardPage() {
           {/* Profile Completeness */}
           <Box sx={{ mt: 3.5, pt: 2.5, borderTop: '1px solid rgba(198, 167, 94, 0.18)' }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-              <Typography variant="body2" fontWeight={600} color="#E8DCC8">
+              <Typography variant="body2" fontWeight={600} color="var(--sf-copy)">
                 Profile Completeness
               </Typography>
-              <Typography variant="body2" fontWeight={700} color="#C6A75E">
+              <Typography variant="body2" fontWeight={700} color="var(--sf-accent)">
                 {completeness}%
               </Typography>
             </Box>
@@ -332,8 +332,8 @@ export default function DashboardPage() {
               sx={{
                 height: 8,
                 borderRadius: 4,
-                bgcolor: 'rgba(255,255,255,0.12)',
-                '& .MuiLinearProgress-bar': { bgcolor: '#C6A75E' },
+                bgcolor: 'rgb(var(--sf-wash-rgb) / 0.12)',
+                '& .MuiLinearProgress-bar': { bgcolor: 'var(--sf-accent)' },
               }}
             />
           </Box>
@@ -351,10 +351,10 @@ export default function DashboardPage() {
           {/* Left: Bio & Skill Videos */}
           <Stack spacing={3}>
             <SpotlightCard dark>
-              <Typography variant="h6" color="#C6A75E" gutterBottom>
+              <Typography variant="h6" color="var(--sf-accent)" gutterBottom>
                 About Athlete
               </Typography>
-              <Typography variant="body1" sx={{ color: 'rgba(232,220,200,0.82)', lineHeight: 1.7 }}>
+              <Typography variant="body1" sx={{ color: 'var(--sf-soft-copy)', lineHeight: 1.7 }}>
                 {athlete.bio || 'No bio added yet. Click "Edit Profile" to share your sporting background.'}
               </Typography>
             </SpotlightCard>
@@ -372,7 +372,7 @@ export default function DashboardPage() {
                 }}
               >
                 <Stack direction="row" spacing={1} alignItems="center">
-                  <VideocamIcon sx={{ color: '#C6A75E' }} />
+                  <VideocamIcon sx={{ color: 'var(--sf-accent)' }} />
                   <Typography variant="h6">
                     Skill Videos ({athlete.videos.length})
                   </Typography>
@@ -390,8 +390,8 @@ export default function DashboardPage() {
               </Box>
 
               {athlete.videos.length === 0 ? (
-                <Box sx={{ p: 3, textAlign: 'center', bgcolor: 'rgba(255,255,255,0.03)', borderRadius: 2 }}>
-                  <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.68)' }}>
+                <Box sx={{ p: 3, textAlign: 'center', bgcolor: 'rgb(var(--sf-wash-rgb) / 0.03)', borderRadius: 2 }}>
+                  <Typography variant="body2" sx={{ color: 'var(--sf-muted)' }}>
                     No skill videos yet. Upload an MP4 clip or paste a link so scouts can evaluate your game.
                   </Typography>
                 </Box>
@@ -409,7 +409,7 @@ export default function DashboardPage() {
                         sx={{
                           p: 2,
                           borderRadius: 2.5,
-                          bgcolor: 'rgba(255,255,255,0.04)',
+                          bgcolor: 'rgb(var(--sf-wash-rgb) / 0.04)',
                           border: '1px solid rgba(198,167,94,0.18)',
                         }}
                       >
@@ -420,7 +420,7 @@ export default function DashboardPage() {
                           <Chip
                             label={vid.type}
                             size="small"
-                            sx={{ bgcolor: 'rgba(198,167,94,0.18)', color: '#C6A75E', fontWeight: 600 }}
+                            sx={{ bgcolor: 'rgba(198,167,94,0.18)', color: 'var(--sf-accent)', fontWeight: 600 }}
                           />
                         </Box>
                         {isVideoFile ? (
@@ -463,7 +463,7 @@ export default function DashboardPage() {
               }}
             >
               <Stack direction="row" spacing={1} alignItems="center">
-                <EmojiEventsIcon sx={{ color: '#C6A75E' }} />
+                <EmojiEventsIcon sx={{ color: 'var(--sf-accent)' }} />
                 <Typography variant="h6">
                   Achievements ({athlete.achievements.length})
                 </Typography>
@@ -481,8 +481,8 @@ export default function DashboardPage() {
             </Box>
 
             {athlete.achievements.length === 0 ? (
-              <Box sx={{ p: 3, textAlign: 'center', bgcolor: 'rgba(255,255,255,0.03)', borderRadius: 2 }}>
-                <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.68)' }}>
+              <Box sx={{ p: 3, textAlign: 'center', bgcolor: 'rgb(var(--sf-wash-rgb) / 0.03)', borderRadius: 2 }}>
+                <Typography variant="body2" sx={{ color: 'var(--sf-muted)' }}>
                   Add tournament medals, certificates, or personal bests.
                 </Typography>
               </Box>
@@ -494,23 +494,25 @@ export default function DashboardPage() {
                     sx={{
                       p: 2,
                       borderRadius: 2,
-                      bgcolor: 'rgba(255,255,255,0.04)',
+                      bgcolor: 'rgb(var(--sf-wash-rgb) / 0.04)',
                       borderLeft: '3px solid #C6A75E',
                     }}
                   >
                     <Typography variant="subtitle2" fontWeight={700}>
                       {ach.title}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: 'rgba(232,220,200,0.7)' }}>
-                      {ach.level} Level • {ach.year}
-                    </Typography>
+                    {(ach.level || ach.year) && (
+                      <Typography variant="caption" sx={{ color: 'var(--sf-muted)' }}>
+                        {[ach.level && `${ach.level} Level`, ach.year].filter(Boolean).join(' • ')}
+                      </Typography>
+                    )}
                   </Box>
                 ))}
               </Stack>
             )}
 
             <Divider sx={{ my: 3, borderColor: 'rgba(198,167,94,0.18)' }} />
-            <Typography variant="caption" sx={{ color: 'rgba(232,220,200,0.72)' }} display="block">
+            <Typography variant="caption" sx={{ color: 'var(--sf-muted)' }} display="block">
               Contact: <strong>{athlete.phone}</strong>
             </Typography>
           </SpotlightCard>
@@ -587,7 +589,7 @@ export default function DashboardPage() {
                   onChange={(e) =>
                     setEditForm({ ...editForm, consentForContact: e.target.checked })
                   }
-                  sx={{ color: '#C6A75E', '&.Mui-checked': { color: '#C6A75E' } }}
+                  sx={{ color: 'var(--sf-accent)', '&.Mui-checked': { color: 'var(--sf-accent)' } }}
                 />
               }
               label="Allow coaches & scouts to contact me for trials"
@@ -595,7 +597,7 @@ export default function DashboardPage() {
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setEditOpen(false)} sx={{ color: '#E8DCC8' }}>
+          <Button onClick={() => setEditOpen(false)} sx={{ color: 'var(--sf-copy)' }}>
             Cancel
           </Button>
           <Button variant="contained" color="secondary" onClick={handleSaveEdit}>
@@ -653,7 +655,7 @@ export default function DashboardPage() {
                 </Button>
               </Box>
 
-              <Divider sx={{ borderColor: 'rgba(198,167,94,0.18)', color: 'rgba(232,220,200,0.5)', fontSize: '0.75rem' }}>
+              <Divider sx={{ borderColor: 'rgba(198,167,94,0.18)', color: 'var(--sf-muted)', fontSize: '0.75rem' }}>
                 OR PASTE VIDEO LINK
               </Divider>
 
@@ -675,7 +677,7 @@ export default function DashboardPage() {
             </Stack>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => setVideoOpen(false)} sx={{ color: '#E8DCC8' }}>
+            <Button onClick={() => setVideoOpen(false)} sx={{ color: 'var(--sf-copy)' }}>
               Cancel
             </Button>
             <Button type="submit" variant="contained" color="secondary" disabled={!videoForm.url.trim()}>
@@ -723,7 +725,7 @@ export default function DashboardPage() {
             </Stack>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => setAchOpen(false)} sx={{ color: '#E8DCC8' }}>
+            <Button onClick={() => setAchOpen(false)} sx={{ color: 'var(--sf-copy)' }}>
               Cancel
             </Button>
             <Button type="submit" variant="contained" color="secondary">

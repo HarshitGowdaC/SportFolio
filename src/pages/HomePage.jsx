@@ -4,9 +4,7 @@ import {
   Typography,
   Button,
   Box,
-  Chip,
   Stack,
-  Avatar,
 } from '@mui/material';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import SearchIcon from '@mui/icons-material/Search';
@@ -14,6 +12,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import SouthIcon from '@mui/icons-material/South';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import VerifiedIcon from '@mui/icons-material/Verified';
 import { Link as RouterLink } from 'react-router-dom';
 import {
   motion,
@@ -26,7 +25,7 @@ import {
 } from 'framer-motion';
 import Interactive3DBackground from '../components/Interactive3DBackground';
 import SpotlightCard from '../components/SpotlightCard';
-import { useAppContext } from '../context/AppContext';
+import { useAppContext } from '../context/useAppContext';
 
 /* 1. Magnetic Button Wrapper */
 function Magnetic({ children, strength = 0.28 }) {
@@ -60,7 +59,7 @@ function Magnetic({ children, strength = 0.28 }) {
 }
 
 /* 2. Animated Number Counter */
-function AnimatedCounter({ value, suffix = '+' }) {
+function AnimatedCounter({ value }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
   const [display, setDisplay] = useState(0);
@@ -78,7 +77,6 @@ function AnimatedCounter({ value, suffix = '+' }) {
   return (
     <span ref={ref}>
       {display}
-      {suffix}
     </span>
   );
 }
@@ -154,7 +152,7 @@ const serifAccentSx = {
   fontStyle: 'italic',
   fontWeight: 400,
   fontSize: '1.15em',
-  background: 'linear-gradient(135deg, #F3D778 0%, #C6A75E 100%)',
+  background: 'linear-gradient(135deg, var(--sf-accent-bright) 0%, var(--sf-accent) 100%)',
   WebkitBackgroundClip: 'text',
   WebkitTextFillColor: 'transparent',
 };
@@ -174,7 +172,6 @@ const marqueeSports = [
 
 export default function HomePage() {
   const { athletes } = useAppContext();
-  const totalDisplayed = 100 + Math.max(0, athletes.length - 4);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
@@ -185,7 +182,7 @@ export default function HomePage() {
   };
 
   return (
-    <Box sx={{ position: 'relative', color: '#FFFFFF' }}>
+    <Box sx={{ position: 'relative', color: 'var(--sf-ink)' }}>
       <CursorAura />
       <Interactive3DBackground />
 
@@ -199,7 +196,7 @@ export default function HomePage() {
           left: 0,
           right: 0,
           height: 3,
-          background: 'linear-gradient(90deg, #C6A75E, #E8DCC8)',
+          background: 'linear-gradient(90deg, #C6A75E, var(--sf-copy))',
           zIndex: 1400,
         }}
       />
@@ -226,7 +223,7 @@ export default function HomePage() {
                 <Typography
                   variant="caption"
                   sx={{
-                    color: '#E8DCC8',
+                    color: 'var(--sf-copy)',
                     fontWeight: 600,
                     letterSpacing: '0.18em',
                     fontSize: '0.72rem',
@@ -269,7 +266,7 @@ export default function HomePage() {
                 variant="body1"
                 sx={{
                   fontSize: { xs: '1rem', md: '1.12rem' },
-                  color: 'rgba(232, 220, 200, 0.82)',
+                  color: 'var(--sf-soft-copy)',
                   maxWidth: 480,
                   mb: 5,
                   lineHeight: 1.65,
@@ -305,11 +302,11 @@ export default function HomePage() {
                     sx={{
                       py: 1.5,
                       px: 3.5,
-                      color: '#E8DCC8',
+                      color: 'var(--sf-copy)',
                       borderColor: 'rgba(198, 167, 94, 0.55)',
                       backdropFilter: 'blur(8px)',
                       '&:hover': {
-                        borderColor: '#FFFFFF',
+                        borderColor: 'var(--sf-ink)',
                         bgcolor: 'rgba(198, 167, 94, 0.16)',
                       },
                     }}
@@ -326,7 +323,7 @@ export default function HomePage() {
                 alignItems="center"
                 spacing={1}
                 onClick={() => scrollTo('ch-2')}
-                sx={{ mt: 8, cursor: 'pointer', color: '#C6A75E', width: 'fit-content' }}
+                sx={{ mt: 8, cursor: 'pointer', color: 'var(--sf-accent)', width: 'fit-content' }}
               >
                 <motion.div
                   animate={{ y: [0, 6, 0] }}
@@ -346,7 +343,7 @@ export default function HomePage() {
         {/* GLASS MARQUEE STRIP */}
         <Box
           sx={{
-            bgcolor: 'rgba(19, 26, 43, 0.55)',
+            bgcolor: 'rgb(var(--sf-panel-rgb) / 0.55)',
             backdropFilter: 'blur(10px)',
             py: 2,
             overflow: 'hidden',
@@ -366,7 +363,7 @@ export default function HomePage() {
                   sx={{
                     fontWeight: 700,
                     letterSpacing: '0.18em',
-                    color: i % 2 === 0 ? '#E8DCC8' : '#C6A75E',
+                    color: i % 2 === 0 ? 'var(--sf-copy)' : 'var(--sf-accent)',
                   }}
                 >
                   {sport}
@@ -392,7 +389,7 @@ export default function HomePage() {
               <SpotlightCard dark sx={{ p: { xs: 4, md: 6 } }}>
                 <Typography
                   variant="overline"
-                  sx={{ color: '#C6A75E', fontWeight: 700, letterSpacing: '0.14em' }}
+                  sx={{ color: 'var(--sf-accent)', fontWeight: 700, letterSpacing: '0.14em' }}
                 >
                   02 — THE VISIBILITY GAP
                 </Typography>
@@ -406,7 +403,7 @@ export default function HomePage() {
                   variant="body1"
                   sx={{
                     fontSize: { xs: '1rem', md: '1.08rem' },
-                    color: 'rgba(232, 220, 200, 0.82)',
+                    color: 'var(--sf-soft-copy)',
                     maxWidth: 660,
                     lineHeight: 1.75,
                   }}
@@ -442,7 +439,7 @@ export default function HomePage() {
               >
                 <Typography
                   variant="overline"
-                  sx={{ color: '#C6A75E', fontWeight: 700, letterSpacing: '0.14em' }}
+                  sx={{ color: 'var(--sf-accent)', fontWeight: 700, letterSpacing: '0.14em' }}
                 >
                   03 — ATHLETIC RESUME
                 </Typography>
@@ -454,7 +451,7 @@ export default function HomePage() {
                 </Typography>
                 <Typography
                   variant="body1"
-                  sx={{ color: 'rgba(232, 220, 200, 0.8)', mb: 4, lineHeight: 1.75 }}
+                  sx={{ color: 'var(--sf-soft-copy)', mb: 4, lineHeight: 1.75 }}
                 >
                   Build a structured sports profile in minutes—track completeness,
                   upload practice clips, and log tournament records.
@@ -481,33 +478,23 @@ export default function HomePage() {
                 variants={reveal}
               >
                 <SpotlightCard dark>
-                  <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 3 }}>
-                    <Avatar sx={{ width: 58, height: 58, bgcolor: '#C6A75E', color: '#1F2A44', fontWeight: 800 }}>
-                      <PersonAddIcon />
-                    </Avatar>
-                    <Box>
-                      <Typography variant="h5" fontWeight={700}>
-                        Athlete profile
-                      </Typography>
-                    </Box>
+                  <Stack spacing={3}>
+                    {[
+                      { icon: VideocamIcon, title: 'Game film', detail: 'Show your skills with practice clips and match highlights.' },
+                      { icon: EmojiEventsIcon, title: 'Achievements', detail: 'Record your medals, tournaments, and milestones.' },
+                      { icon: VerifiedIcon, title: 'Contact preferences', detail: 'Choose whether to accept contact and trial invitations.' },
+                    ].map(({ icon: Icon, title, detail }) => (
+                      <Stack key={title} direction="row" spacing={2} alignItems="flex-start">
+                        <Icon sx={{ color: 'var(--sf-accent)', mt: 0.35 }} />
+                        <Box>
+                          <Typography variant="h6">{title}</Typography>
+                          <Typography variant="body2" sx={{ color: 'var(--sf-soft-copy)' }}>
+                            {detail}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    ))}
                   </Stack>
-
-                  <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap sx={{ mb: 3 }}>
-                    <Chip
-                      icon={<VideocamIcon sx={{ color: '#C6A75E !important' }} />}
-                      label="Match Highlights"
-                      sx={{ bgcolor: 'rgba(232,220,200,0.1)', color: '#E8DCC8' }}
-                    />
-                    <Chip
-                      icon={<EmojiEventsIcon sx={{ color: '#C6A75E !important' }} />}
-                      label="Tournament results"
-                      sx={{ bgcolor: 'rgba(198,167,94,0.2)', color: '#C6A75E' }}
-                    />
-                  </Stack>
-
-                  <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.78)', lineHeight: 1.7 }}>
-                    Share your match highlights and tournament results with scouts.
-                  </Typography>
                 </SpotlightCard>
               </motion.div>
             </Box>
@@ -528,7 +515,7 @@ export default function HomePage() {
             >
               <Typography
                 variant="overline"
-                sx={{ color: '#C6A75E', fontWeight: 700, letterSpacing: '0.14em' }}
+                sx={{ color: 'var(--sf-accent)', fontWeight: 700, letterSpacing: '0.14em' }}
               >
                 04 — DIRECT SCOUT DISCOVERY
               </Typography>
@@ -549,9 +536,9 @@ export default function HomePage() {
             >
               {[
                 {
-                  val: <AnimatedCounter value={totalDisplayed} suffix="+" />,
+                  val: <AnimatedCounter value={athletes.length} />,
                   label: 'Registered Athletes',
-                  sub: 'Growing verified talent pool',
+                  sub: 'Profiles in the athlete directory',
                 },
                 {
                   val: 'All Sports',
@@ -574,13 +561,13 @@ export default function HomePage() {
                   style={{ height: '100%' }}
                 >
                   <SpotlightCard dark>
-                    <Typography variant="h3" sx={{ color: '#C6A75E', mb: 1, fontVariantNumeric: 'tabular-nums' }}>
+                    <Typography variant="h3" sx={{ color: 'var(--sf-accent)', mb: 1, fontVariantNumeric: 'tabular-nums' }}>
                       {stat.val}
                     </Typography>
                     <Typography variant="h6" sx={{ mb: 0.5 }}>
                       {stat.label}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.72)' }}>
+                    <Typography variant="body2" sx={{ color: 'var(--sf-muted)' }}>
                       {stat.sub}
                     </Typography>
                   </SpotlightCard>
@@ -604,7 +591,7 @@ export default function HomePage() {
             >
               <Typography
                 variant="overline"
-                sx={{ color: '#C6A75E', fontWeight: 700, letterSpacing: '0.14em' }}
+                sx={{ color: 'var(--sf-accent)', fontWeight: 700, letterSpacing: '0.14em' }}
               >
                 05 — GET DISCOVERED
               </Typography>
@@ -618,7 +605,7 @@ export default function HomePage() {
                 variant="body1"
                 sx={{
                   fontSize: { xs: '1rem', md: '1.1rem' },
-                  color: 'rgba(232, 220, 200, 0.8)',
+                  color: 'var(--sf-soft-copy)',
                   maxWidth: 480,
                   mx: 'auto',
                   mb: 5,
@@ -652,7 +639,7 @@ export default function HomePage() {
                     sx={{
                       py: 1.5,
                       px: 4,
-                      color: '#E8DCC8',
+                      color: 'var(--sf-copy)',
                       borderColor: 'rgba(198, 167, 94, 0.6)',
                     }}
                   >

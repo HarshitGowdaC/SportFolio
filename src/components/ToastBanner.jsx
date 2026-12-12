@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useAppContext } from '../context/AppContext';
+import { useAppContext } from '../context/useAppContext';
 
 export default function ToastBanner() {
   const { toast } = useAppContext();
@@ -31,15 +31,15 @@ export default function ToastBanner() {
               gap: 10,
               padding: '10px 20px',
               borderRadius: 999,
-              backgroundColor: 'rgba(11, 16, 29, 0.88)',
+              backgroundColor: 'rgb(var(--sf-bar-rgb) / 0.88)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
               border: '1px solid rgba(198, 167, 94, 0.45)',
               boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
             }}
           >
-            <CheckCircleIcon sx={{ color: '#C6A75E', fontSize: 18 }} />
-            <Typography variant="body2" fontWeight={600} sx={{ color: '#FFFFFF', whiteSpace: 'nowrap' }}>
+            <CheckCircleIcon sx={{ color: 'var(--sf-accent)', fontSize: 18 }} />
+            <Typography variant="body2" fontWeight={600} sx={{ color: 'var(--sf-ink)', whiteSpace: 'nowrap' }}>
               {toast.message}
             </Typography>
           </motion.div>

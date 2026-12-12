@@ -314,7 +314,7 @@ export default function Interactive3DBackground() {
         zIndex: 0,
         pointerEvents: 'none',
         background:
-          'radial-gradient(circle at 65% 35%, #1D2B4A 0%, #0D1322 55%, #070B14 100%)',
+          'radial-gradient(circle at 65% 35%, var(--sf-glow) 0%, var(--sf-paper) 55%, var(--sf-canvas) 100%)',
       }}
     >
       <Box ref={mountRef} sx={{ position: 'absolute', inset: 0 }} />

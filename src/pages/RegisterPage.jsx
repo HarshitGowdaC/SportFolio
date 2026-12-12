@@ -26,21 +26,21 @@ import {
   STATES,
   STATES_AND_DISTRICTS,
   POSITIONS_BY_SPORT,
-} from '../data/mockAthletes';
-import { useAppContext } from '../context/AppContext';
+} from '../data/sportCatalog';
+import { useAppContext } from '../context/useAppContext';
 
 const fieldSx = {
   '& .MuiOutlinedInput-root': {
-    color: '#FFFFFF',
-    bgcolor: 'rgba(13, 19, 34, 0.55)',
+    color: 'var(--sf-ink)',
+    bgcolor: 'rgb(var(--sf-paper-rgb) / 0.55)',
     borderRadius: 2,
     '& fieldset': { borderColor: 'rgba(198, 167, 94, 0.25)' },
     '&:hover fieldset': { borderColor: 'rgba(198, 167, 94, 0.55)' },
-    '&.Mui-focused fieldset': { borderColor: '#C6A75E' },
+    '&.Mui-focused fieldset': { borderColor: 'var(--sf-accent)' },
   },
-  '& .MuiInputLabel-root': { color: 'rgba(232, 220, 200, 0.72)' },
-  '& .MuiInputLabel-root.Mui-focused': { color: '#C6A75E' },
-  '& .MuiSelect-icon': { color: '#C6A75E' },
+  '& .MuiInputLabel-root': { color: 'var(--sf-muted)' },
+  '& .MuiInputLabel-root.Mui-focused': { color: 'var(--sf-accent)' },
+  '& .MuiSelect-icon': { color: 'var(--sf-accent)' },
 };
 
 const serifAccentSx = {
@@ -48,7 +48,7 @@ const serifAccentSx = {
   fontStyle: 'italic',
   fontWeight: 400,
   fontSize: '1.15em',
-  background: 'linear-gradient(135deg, #F3D778 0%, #C6A75E 100%)',
+  background: 'linear-gradient(135deg, var(--sf-accent-bright) 0%, var(--sf-accent) 100%)',
   WebkitBackgroundClip: 'text',
   WebkitTextFillColor: 'transparent',
 };
@@ -201,7 +201,7 @@ export default function RegisterPage() {
       : athleteForm.sport;
 
   return (
-    <Box sx={{ position: 'relative', minHeight: '100vh', color: '#FFFFFF', py: { xs: 2.5, md: 5 } }}>
+    <Box sx={{ position: 'relative', minHeight: '100vh', color: 'var(--sf-ink)', py: { xs: 2.5, md: 5 } }}>
       <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
         <Box
           sx={{
@@ -230,7 +230,7 @@ export default function RegisterPage() {
               />
               <Typography
                 variant="caption"
-                sx={{ color: '#E8DCC8', fontWeight: 600, letterSpacing: '0.16em' }}
+                sx={{ color: 'var(--sf-copy)', fontWeight: 600, letterSpacing: '0.16em' }}
               >
                 {role === 'athlete' ? 'ATHLETE ONBOARDING' : 'SCOUT & ORGANISATION ACCESS'}
               </Typography>
@@ -256,7 +256,7 @@ export default function RegisterPage() {
 
             <Typography
               variant="body1"
-              sx={{ color: 'rgba(232, 220, 200, 0.78)', mb: { xs: 0, lg: 4 }, lineHeight: 1.7 }}
+              sx={{ color: 'var(--sf-soft-copy)', mb: { xs: 0, lg: 4 }, lineHeight: 1.7 }}
             >
               {role === 'athlete'
                 ? 'Your profile is free forever. Add your sport, highlight clips, and achievements so scouts can find you.'
@@ -269,14 +269,14 @@ export default function RegisterPage() {
                 display: { xs: 'none', lg: 'block' },
                 p: 3,
                 borderRadius: 4,
-                bgcolor: 'rgba(13, 19, 34, 0.72)',
+                bgcolor: 'rgb(var(--sf-paper-rgb) / 0.72)',
                 backdropFilter: 'blur(20px)',
                 border: '1px solid rgba(198, 167, 94, 0.28)',
               }}
             >
               <Typography
                 variant="caption"
-                sx={{ color: '#C6A75E', fontWeight: 700, letterSpacing: '0.12em', display: 'block', mb: 2 }}
+                sx={{ color: 'var(--sf-accent)', fontWeight: 700, letterSpacing: '0.12em', display: 'block', mb: 2 }}
               >
                 LIVE PROFILE PREVIEW
               </Typography>
@@ -300,9 +300,9 @@ export default function RegisterPage() {
                         <Typography variant="h6" fontWeight={700} noWrap>
                           {athleteForm.name || 'Your Name'}
                         </Typography>
-                        <VerifiedIcon sx={{ color: '#C6A75E', fontSize: 18 }} />
+                        <VerifiedIcon sx={{ color: 'var(--sf-accent)', fontSize: 18 }} />
                       </Stack>
-                      <Typography variant="body2" sx={{ color: '#E8DCC8' }} noWrap>
+                      <Typography variant="body2" sx={{ color: 'var(--sf-copy)' }} noWrap>
                         {previewSport} • {athleteForm.position || 'Position'}
                       </Typography>
                     </Box>
@@ -311,16 +311,16 @@ export default function RegisterPage() {
                     <Chip
                       size="small"
                       label={athleteForm.ageGroup}
-                      sx={{ bgcolor: 'rgba(198,167,94,0.18)', color: '#C6A75E', fontWeight: 600 }}
+                      sx={{ bgcolor: 'rgba(198,167,94,0.18)', color: 'var(--sf-accent)', fontWeight: 600 }}
                     />
                     <Chip
                       size="small"
-                      icon={<LocationOnIcon sx={{ color: '#E8DCC8 !important', fontSize: 15 }} />}
+                      icon={<LocationOnIcon sx={{ color: 'var(--sf-copy) !important', fontSize: 15 }} />}
                       label={`${athleteForm.village || 'City / Town'}, ${athleteForm.district}, ${athleteForm.state}`}
-                      sx={{ maxWidth: '100%', bgcolor: 'rgba(232,220,200,0.1)', color: '#E8DCC8' }}
+                      sx={{ maxWidth: '100%', bgcolor: 'rgb(var(--sf-copy-rgb) / 0.1)', color: 'var(--sf-copy)' }}
                     />
                   </Stack>
-                  <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.72)' }}>
+                  <Typography variant="body2" sx={{ color: 'var(--sf-muted)' }}>
                     {athleteForm.bio || 'Your sporting bio will appear here for coaches and scouts.'}
                   </Typography>
                 </>
@@ -333,7 +333,7 @@ export default function RegisterPage() {
                         height: 52,
                         bgcolor: '#1F2A44',
                         border: '1px solid #C6A75E',
-                        color: '#C6A75E',
+                        color: '#DEC68B',
                         fontWeight: 800,
                       }}
                     >
@@ -343,12 +343,12 @@ export default function RegisterPage() {
                       <Typography variant="h6" fontWeight={700}>
                         {scoutForm.name || 'Coach / Scout Name'}
                       </Typography>
-                      <Typography variant="body2" sx={{ color: '#C6A75E' }}>
+                      <Typography variant="body2" sx={{ color: 'var(--sf-accent)' }}>
                         {scoutForm.title} • {scoutForm.academy || 'Academy / Organisation'}
                       </Typography>
                     </Box>
                   </Stack>
-                  <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.72)' }}>
+                  <Typography variant="body2" sx={{ color: 'var(--sf-muted)' }}>
                     Verified scout credentials unlock full player search, shortlisting, and trial invitations.
                   </Typography>
                 </>
@@ -367,7 +367,7 @@ export default function RegisterPage() {
               sx={{
                 p: { xs: 2.5, sm: 3.5, md: 4.5 },
                 borderRadius: 4,
-                bgcolor: 'rgba(13, 19, 34, 0.78)',
+                bgcolor: 'rgb(var(--sf-paper-rgb) / 0.78)',
                 backdropFilter: 'blur(24px)',
                 border: '1px solid rgba(198, 167, 94, 0.28)',
                 boxShadow: '0 25px 60px rgba(0, 0, 0, 0.45)',
@@ -388,7 +388,7 @@ export default function RegisterPage() {
                     width: 'fit-content',
                     p: 0.5,
                     borderRadius: 999,
-                    bgcolor: 'rgba(255,255,255,0.06)',
+                    bgcolor: 'rgb(var(--sf-wash-rgb) / 0.06)',
                     border: '1px solid rgba(198,167,94,0.2)',
                   }}
                 >
@@ -405,11 +405,11 @@ export default function RegisterPage() {
                         sx={{
                           borderRadius: 999,
                           px: 2.2,
-                          color: active ? '#1F2A44' : '#E8DCC8',
+                          color: active ? '#1F2A44' : 'var(--sf-copy)',
                           bgcolor: active ? '#C6A75E' : 'transparent',
                           fontWeight: 700,
                           '&:hover': {
-                            bgcolor: active ? '#D4B66E' : 'rgba(255,255,255,0.08)',
+                            bgcolor: active ? '#D4B66E' : 'rgb(var(--sf-wash-rgb) / 0.08)',
                           },
                         }}
                       >
@@ -431,8 +431,8 @@ export default function RegisterPage() {
                       variant={role === 'athlete' ? 'outlined' : 'text'}
                       sx={{
                         borderRadius: 999,
-                        borderColor: '#C6A75E',
-                        color: role === 'athlete' ? '#C6A75E' : 'rgba(232,220,200,0.65)',
+                        borderColor: 'var(--sf-accent)',
+                        color: role === 'athlete' ? 'var(--sf-accent)' : 'var(--sf-muted)',
                       }}
                     >
                       Athlete
@@ -447,8 +447,8 @@ export default function RegisterPage() {
                       variant={role === 'scout' ? 'outlined' : 'text'}
                       sx={{
                         borderRadius: 999,
-                        borderColor: '#C6A75E',
-                        color: role === 'scout' ? '#C6A75E' : 'rgba(232,220,200,0.65)',
+                        borderColor: 'var(--sf-accent)',
+                        color: role === 'scout' ? 'var(--sf-accent)' : 'var(--sf-muted)',
                       }}
                     >
                       Scout / Org
@@ -512,9 +512,6 @@ export default function RegisterPage() {
                       >
                         Sign In
                       </Button>
-                      <Typography variant="caption" sx={{ color: 'rgba(232,220,200,0.58)' }}>
-                        Demo scout account: <strong>scout@sportfolio.in</strong> (password: <strong>password123</strong>)
-                      </Typography>
                     </Stack>
                   </motion.form>
                 ) : role === 'athlete' ? (
@@ -725,11 +722,11 @@ export default function RegisterPage() {
                               onChange={(e) =>
                                 setAthleteForm({ ...athleteForm, consentForContact: e.target.checked })
                               }
-                              sx={{ color: '#C6A75E', '&.Mui-checked': { color: '#C6A75E' } }}
+                              sx={{ color: 'var(--sf-accent)', '&.Mui-checked': { color: 'var(--sf-accent)' } }}
                             />
                           }
                           label={
-                            <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.85)' }}>
+                            <Typography variant="body2" sx={{ color: 'var(--sf-soft-copy)' }}>
                               I consent to verified coaches & scouts contacting me for trials.
                             </Typography>
                           }

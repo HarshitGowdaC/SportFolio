@@ -8,8 +8,8 @@ export default function Footer() {
       sx={{
         position: 'relative',
         zIndex: 2,
-        background: 'linear-gradient(to top, rgba(7, 11, 20, 0.96) 35%, rgba(7, 11, 20, 0) 100%)',
-        color: '#E8DCC8',
+        background: 'linear-gradient(to top, rgb(var(--sf-canvas-rgb) / 0.96) 35%, rgb(var(--sf-canvas-rgb) / 0) 100%)',
+        color: 'var(--sf-copy)',
         pt: 8,
         pb: 4,
       }}
@@ -28,11 +28,11 @@ export default function Footer() {
         />
             <Typography
               variant="h6"
-              sx={{ fontFamily: '"Syne", sans-serif', fontWeight: 700, color: '#FFFFFF' }}
+              sx={{ fontFamily: '"Syne", sans-serif', fontWeight: 700, color: 'var(--sf-ink)' }}
             >
               SportFolio
             </Typography>
-            <Typography variant="body2" sx={{ color: 'rgba(232, 220, 200, 0.65)', mt: 0.5 }}>
+            <Typography variant="body2" sx={{ color: 'var(--sf-muted)', mt: 0.5 }}>
               Discovering potential beyond geography. Built for athletes, coaches, and scouts.
             </Typography>
             </Container>

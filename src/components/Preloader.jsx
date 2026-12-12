@@ -39,7 +39,7 @@ export default function Preloader() {
             position: 'fixed',
             inset: 0,
             zIndex: 2000,
-            backgroundColor: '#070B14',
+            backgroundColor: 'var(--sf-canvas)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -59,11 +59,11 @@ export default function Preloader() {
                 fontFamily: '"Syne", sans-serif',
                 fontWeight: 800,
                 letterSpacing: '0.08em',
-                color: '#FFFFFF',
+                color: 'var(--sf-ink)',
                 mb: 2,
               }}
             >
-              SPORT<Box component="span" sx={{ color: '#C6A75E' }}>FOLIO</Box>
+              SPORT<Box component="span" sx={{ color: 'var(--sf-accent)' }}>FOLIO</Box>
             </Typography>
 
             {/* Hairline Gold Progress Bar */}
@@ -71,7 +71,7 @@ export default function Preloader() {
               sx={{
                 width: '100%',
                 height: 2,
-                bgcolor: 'rgba(232, 220, 200, 0.14)',
+                bgcolor: 'rgb(var(--sf-copy-rgb) / 0.14)',
                 borderRadius: 2,
                 overflow: 'hidden',
                 mb: 1.5,
@@ -82,7 +82,7 @@ export default function Preloader() {
                 transition={{ duration: 0.12, ease: 'easeOut' }}
                 style={{
                   height: '100%',
-                  background: 'linear-gradient(90deg, #C6A75E, #F3D778)',
+                  background: 'linear-gradient(90deg, #C6A75E, var(--sf-accent-bright))',
                 }}
               />
             </Box>
@@ -90,7 +90,7 @@ export default function Preloader() {
             <Typography
               variant="caption"
               sx={{
-                color: '#C6A75E',
+                color: 'var(--sf-accent)',
                 fontWeight: 700,
                 letterSpacing: '0.18em',
                 fontVariantNumeric: 'tabular-nums',

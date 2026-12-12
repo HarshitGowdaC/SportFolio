@@ -1,61 +1,48 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { AppContext } from './AppContextData';
 
-const AppContext = createContext();
+// These IDs were reserved for the old built-in fixtures. Local registrations
+// use timestamp-based IDs and should survive cleanup of the seeded records.
+const legacyAthleteIds = new Set(['ath-1', 'ath-2', 'ath-3', 'ath-4']);
+const legacyUserIds = new Set(['usr-1', 'usr-2']);
 
-const removedDemoAthleteIds = new Set(['ath-1', 'ath-2', 'ath-3', 'ath-4']);
+function readLocalData(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch {
+    return null;
+  }
+}
 
-const INITIAL_USERS = [
-  {
-    id: 'usr-2',
-    email: 'scout@sportfolio.in',
-    password: 'password123',
-    role: 'scout',
-    name: 'Coach Vikram',
-    academy: 'Bengaluru Sports Academy',
-  },
-];
+function readLocalList(key, keep) {
+  const saved = readLocalData(key);
+  return Array.isArray(saved) ? saved.filter(keep) : [];
+}
 
 export function AppProvider({ children }) {
-  const [athletes, setAthletes] = useState(() => {
-    const saved = localStorage.getItem('sportfolio_athletes');
-    const profiles = saved ? JSON.parse(saved) : [];
-    return profiles.filter(({ id }) => !removedDemoAthleteIds.has(id));
-  });
-
-  const [users, setUsers] = useState(() => {
-    const saved = localStorage.getItem('sportfolio_users');
-    const accounts = saved ? JSON.parse(saved) : INITIAL_USERS;
-    return accounts.filter(({ athleteId }) => !removedDemoAthleteIds.has(athleteId));
-  });
-
-  const [shortlist, setShortlist] = useState(() => {
-    try {
-      const saved = localStorage.getItem('sportfolio_shortlist');
-      const parsed = saved ? JSON.parse(saved) : [];
-      return Array.isArray(parsed) ? parsed.filter((id) => !removedDemoAthleteIds.has(id)) : [];
-    } catch {
-      return [];
-    }
-  });
-
+  const [athletes, setAthletes] = useState(() =>
+    readLocalList('sportfolio_athletes', (athlete) => athlete && !legacyAthleteIds.has(athlete.id))
+  );
+  const [users, setUsers] = useState(() =>
+    readLocalList('sportfolio_users', (user) => user && !legacyUserIds.has(user.id))
+  );
+  const [shortlist, setShortlist] = useState(() =>
+    readLocalList('sportfolio_shortlist', (id) => typeof id === 'string' && !legacyAthleteIds.has(id))
+  );
   const [currentUser, setCurrentUser] = useState(() => {
-    const saved = localStorage.getItem('sportfolio_user');
-    const user = saved ? JSON.parse(saved) : null;
-    return removedDemoAthleteIds.has(user?.athleteId) ? null : user;
+    const user = readLocalData('sportfolio_user');
+    return user?.id && !legacyUserIds.has(user.id) ? user : null;
   });
+  const [trialInvites, setTrialInvites] = useState(() =>
+    readLocalList('sportfolio_invites', (invite) => invite && !legacyAthleteIds.has(invite.athleteId))
+  );
+  const [toast, setToast] = useState(null);
 
-  const [trialInvites, setTrialInvites] = useState(() => {
-    const saved = localStorage.getItem('sportfolio_invites');
-    const invites = saved ? JSON.parse(saved) : [];
-    return invites.filter(({ athleteId }) => !removedDemoAthleteIds.has(athleteId));
-
-    const [toast, setToast] = useState(null);
-
-      const showToast = (message) => {
-      setToast({ id: Date.now(), message });
-      setTimeout(() => setToast(null), 2800);
-  };
-  });
+  useEffect(() => {
+    if (!toast) return;
+    const timeout = setTimeout(() => setToast(null), 2800);
+    return () => clearTimeout(timeout);
+  }, [toast]);
 
   useEffect(() => {
     localStorage.setItem('sportfolio_athletes', JSON.stringify(athletes));
@@ -98,7 +85,7 @@ export function AppProvider({ children }) {
         ? [{ id: `v-${Date.now()}`, title: 'Skill Showcase', url: videoUrl, type: 'Practice Clip' }]
         : [],
       achievements: achievementTitle
-        ? [{ id: `a-${Date.now()}`, title: achievementTitle, year: '2026', level: 'State' }]
+        ? [{ id: `a-${Date.now()}`, title: achievementTitle }]
         : [],
     };
 
@@ -195,7 +182,7 @@ export function AppProvider({ children }) {
     setShortlist((prev) =>
       exists ? prev.filter((id) => id !== athleteId) : [...prev, athleteId]
     );
-    showToast(exists ? 'Removed from Shortlist' : 'Saved to Shortlist');
+    setToast({ id: Date.now(), message: exists ? 'Removed from Shortlist' : 'Saved to Shortlist' });
   };
 
   const sendTrialInvite = (invite) => {
@@ -209,6 +196,7 @@ export function AppProvider({ children }) {
         shortlist,
         currentUser,
         trialInvites,
+        toast,
         registerPlayer,
         registerScout,
         loginWithCredentials,
@@ -225,5 +213,3 @@ export function AppProvider({ children }) {
     </AppContext.Provider>
   );
 }
-
-export const useAppContext = () => useContext(AppContext);

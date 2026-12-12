@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation, Link as RouterLink } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Link as RouterLink } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import { Box, Typography, Button } from '@mui/material';
+import { Box, Typography, Button, ThemeProvider, CssBaseline } from '@mui/material';
 import Lenis from 'lenis';
 import Preloader from './components/Preloader';
 import ToastBanner from './components/ToastBanner';
@@ -17,7 +17,26 @@ import DiscoverPage from './pages/DiscoverPage';
 import AthleteDetailPage from './pages/AthleteDetailPage';
 import ShortlistPage from './pages/ShortlistPage';
 import FirebaseBackend from './sportfolio-firebase/FirebaseBackend.jsx';
+import { AppProvider } from './context/AppContext';
+import { themes } from './theme';
+import { useAppearance } from './useAppearance';
+
 export default function App() {
+  const appearance = useAppearance();
+
+  return (
+    <ThemeProvider theme={themes[appearance.mode]}>
+      <CssBaseline />
+      <BrowserRouter>
+        <AppProvider>
+          <SiteLayout appearance={appearance} />
+        </AppProvider>
+      </BrowserRouter>
+    </ThemeProvider>
+  );
+}
+
+function SiteLayout({ appearance }) {
   const location = useLocation();
 
   useEffect(() => {
@@ -50,7 +69,7 @@ export default function App() {
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        bgcolor: '#070B14',
+        bgcolor: 'var(--sf-canvas)',
       }}
     >
       <Preloader />
@@ -58,7 +77,7 @@ export default function App() {
       <CursorAura />
       <Interactive3DBackground />
 
-      <Navbar />
+      <Navbar appearance={appearance} />
 
       <Box sx={{ position: 'relative', zIndex: 2, flex: 1 }}>
         <AnimatePresence mode="wait">
@@ -81,12 +100,12 @@ export default function App() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       textAlign: 'center',
-                      color: '#FFFFFF',
+                      color: 'var(--sf-ink)',
                       px: 2,
                     }}
                   >
                     <Box>
-                      <Typography variant="h1" sx={{ color: '#C6A75E', mb: 1 }}>
+                      <Typography variant="h1" sx={{ color: 'var(--sf-accent)', mb: 1 }}>
                         404
                       </Typography>
                       <Typography variant="h5" sx={{ mb: 3 }}>

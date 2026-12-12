@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 
-const theme = createTheme({
+const themeOptions = {
   palette: {
     primary: {
       main: '#1F2A44',
@@ -108,7 +108,7 @@ const theme = createTheme({
       defaultProps: { elevation: 0 },
       styleOverrides: {
         root: {
-          backgroundColor: '#FFFFFF',
+          backgroundColor: 'var(--sf-solid-card)',
           border: '1px solid rgba(31, 42, 68, 0.10)',
           boxShadow: '0 2px 12px rgba(31, 42, 68, 0.04)',
           transition: 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease',
@@ -116,6 +116,25 @@ const theme = createTheme({
       },
     },
   },
-});
+};
 
-export default theme;
+export const themes = {
+  dark: createTheme(themeOptions),
+  light: createTheme(themeOptions, {
+    palette: {
+      mode: 'light',
+      secondary: {
+        main: '#634019',
+        light: '#8b5e32',
+        dark: '#513317',
+        contrastText: '#fff8eb',
+      },
+      error: { main: '#a32432' },
+      success: { main: '#296044' },
+      warning: { main: '#8a4b15' },
+      info: { main: '#235c78' },
+      background: { default: '#e6dac6', paper: '#f7eedf' },
+      text: { primary: '#192538', secondary: '#3e495d' },
+    },
+  }),
+};
