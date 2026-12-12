@@ -25,9 +25,11 @@ import SportsSoccerIcon from '@mui/icons-material/SportsSoccer';
 import InstallMobileIcon from '@mui/icons-material/InstallMobile';
 import LogoutIcon from '@mui/icons-material/Logout';
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useAppContext } from '../context/AppContext';
+import { useAppContext } from '../context/useAppContext';
 
 const navItems = [
   { label: 'Home', path: '/' },
@@ -36,7 +38,7 @@ const navItems = [
   { label: 'Shortlist', path: '/shortlist' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ appearance }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [iosTipOpen, setIosTipOpen] = useState(false);
@@ -121,14 +123,14 @@ export default function Navbar() {
               maxWidth: isIsland ? 820 : 1200,
               borderRadius: isIsland ? 999 : 0,
               padding: isIsland ? '8px 16px' : '10px 20px',
-              backgroundColor: isIsland ? 'rgba(11, 16, 29, 0.80)' : 'transparent',
+              backgroundColor: isIsland ? 'rgb(var(--sf-bar-rgb) / 0.80)' : 'transparent',
               backdropFilter: isIsland ? 'blur(22px) saturate(160%)' : 'none',
               WebkitBackdropFilter: isIsland ? 'blur(22px) saturate(160%)' : 'none',
               border: isIsland
                 ? '1px solid rgba(198, 167, 94, 0.32)'
                 : '1px solid transparent',
               boxShadow: isIsland
-                ? '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.06)'
+                ? '0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgb(var(--sf-wash-rgb) / 0.06)'
                 : 'none',
               display: 'flex',
               alignItems: 'center',
@@ -140,7 +142,7 @@ export default function Navbar() {
               <IconButton
                 edge="start"
                 onClick={handleDrawerToggle}
-                sx={{ display: { md: 'none' }, color: '#E8DCC8' }}
+                sx={{ display: { md: 'none' }, color: 'var(--sf-copy)' }}
                 aria-label="open navigation menu"
               >
                 <MenuIcon />
@@ -154,7 +156,7 @@ export default function Navbar() {
                   alignItems: 'center',
                   gap: 1.1,
                   textDecoration: 'none',
-                  color: '#FFFFFF',
+                  color: 'var(--sf-ink)',
                 }}
               >
                 <Box
@@ -164,7 +166,7 @@ export default function Navbar() {
                     borderRadius: '50%',
                     bgcolor: 'rgba(198, 167, 94, 0.16)',
                     border: '1px solid rgba(198, 167, 94, 0.5)',
-                    color: '#C6A75E',
+                    color: 'var(--sf-accent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -178,7 +180,7 @@ export default function Navbar() {
                     fontFamily: '"Syne", sans-serif',
                     fontWeight: 700,
                     letterSpacing: '-0.02em',
-                    color: '#FFFFFF',
+                    color: 'var(--sf-ink)',
                   }}
                 >
                   SportFolio
@@ -218,11 +220,11 @@ export default function Navbar() {
                         position: 'relative',
                         zIndex: 1,
                         borderRadius: 999,
-                        color: isActive ? '#E8DCC8' : 'rgba(255,255,255,0.72)',
+                        color: isActive ? 'var(--sf-copy)' : 'rgb(var(--sf-wash-rgb) / 0.72)',
                         fontWeight: isActive ? 700 : 500,
                         px: 1.8,
                         py: 0.7,
-                        '&:hover': { color: '#FFFFFF', bgcolor: 'transparent' },
+                        '&:hover': { color: 'var(--sf-ink)', bgcolor: 'transparent' },
                       }}
                     >
                       {item.label}
@@ -233,7 +235,132 @@ export default function Navbar() {
             </Box>
 
             {/* Right (Desktop): Install + Auth Account Pill */}
-            <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, alignItems: 'center' }}>
+            <Box sx={{ display: 'flex', gap: { xs: 0.5, sm: 1 }, alignItems: 'center' }}>
+              <IconButton
+                aria-label="Light mode"
+                aria-pressed={appearance.mode === 'light'}
+                title={appearance.mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                onClick={appearance.toggleAppearance}
+                className="sf-appearance-toggle"
+                disableRipple
+              >
+                <span className="sf-appearance-track" aria-hidden="true">
+                  <DarkModeOutlinedIcon />
+                  <LightModeOutlinedIcon />
+                  <span className="sf-appearance-thumb">
+                    {appearance.mode === 'light' ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
+                  </span>
+                </span>
+              </IconButton>
+              <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, alignItems: 'center' }}>
+                {canShowInstall && (
+                  <Button
+                    variant="outlined"
+                    color="secondary"
+                    size="small"
+                    startIcon={<InstallMobileIcon />}
+                    onClick={handleInstallClick}
+                    sx={{ borderRadius: 999 }}
+                  >
+                    Install
+                  </Button>
+                )}
+
+                {currentUser ? (
+                  <>
+                    <Button
+                      onClick={(e) => setMenuAnchor(e.currentTarget)}
+                      sx={{
+                        borderRadius: 999,
+                        pl: 0.6,
+                        pr: 1.6,
+                        py: 0.4,
+                        bgcolor: 'rgba(198, 167, 94, 0.14)',
+                        border: '1px solid rgba(198, 167, 94, 0.35)',
+                        color: 'var(--sf-copy)',
+                        gap: 1,
+                        '&:hover': { bgcolor: 'rgba(198, 167, 94, 0.24)' },
+                      }}
+                    >
+                      <Avatar
+                        sx={{
+                          width: 26,
+                          height: 26,
+                          bgcolor: '#C6A75E',
+                          color: '#1F2A44',
+                          fontSize: '0.75rem',
+                          fontWeight: 800,
+                        }}
+                      >
+                        {currentUser.name.charAt(0).toUpperCase()}
+                      </Avatar>
+                      <Typography variant="caption" fontWeight={700} noWrap sx={{ maxWidth: 110 }}>
+                        {currentUser.name.split(' ')[0]}
+                      </Typography>
+                    </Button>
+
+                    <Menu
+                      anchorEl={menuAnchor}
+                      open={Boolean(menuAnchor)}
+                      onClose={() => setMenuAnchor(null)}
+                      PaperProps={{
+                        sx: {
+                          mt: 1,
+                          minWidth: 200,
+                          bgcolor: 'var(--sf-paper)',
+                          color: 'var(--sf-ink)',
+                          border: '1px solid rgba(198, 167, 94, 0.3)',
+                        },
+                      }}
+                    >
+                      <Box sx={{ px: 2, py: 1 }}>
+                        <Typography variant="subtitle2" fontWeight={700}>
+                          {currentUser.name}
+                        </Typography>
+                        <Chip
+                          label={currentUser.role === 'scout' ? 'Scout / Org' : 'Athlete'}
+                          size="small"
+                          sx={{
+                            mt: 0.5,
+                            height: 20,
+                            fontSize: '0.68rem',
+                            bgcolor: 'rgba(198, 167, 94, 0.2)',
+                            color: 'var(--sf-accent)',
+                            fontWeight: 700,
+                          }}
+                        />
+                      </Box>
+                      <Divider sx={{ borderColor: 'rgba(198, 167, 94, 0.16)' }} />
+                      <MenuItem
+                        onClick={() => {
+                          setMenuAnchor(null);
+                          navigate(currentUser.role === 'scout' ? '/discover' : '/dashboard');
+                        }}
+                      >
+                        <DashboardIcon fontSize="small" sx={{ mr: 1.5, color: 'var(--sf-accent)' }} />
+                        {currentUser.role === 'scout' ? 'Scout Directory' : 'My Dashboard'}
+                      </MenuItem>
+                      <MenuItem onClick={handleLogout} sx={{ color: 'var(--sf-danger)' }}>
+                        <LogoutIcon fontSize="small" sx={{ mr: 1.5 }} />
+                        Sign Out
+                      </MenuItem>
+                    </Menu>
+                  </>
+                ) : (
+                  <Button
+                    component={RouterLink}
+                    to="/register"
+                    variant="contained"
+                    color="secondary"
+                    size="small"
+                    sx={{ borderRadius: 999, fontWeight: 700, px: 2.2, py: 0.8 }}
+                  >
+                    Join / Sign In
+                  </Button>
+                )}
+              </Box>
+
+              {/* Right (Phone & Tablet): Quick Install Pill */}
               {canShowInstall && (
                 <Button
                   variant="outlined"
@@ -241,125 +368,18 @@ export default function Navbar() {
                   size="small"
                   startIcon={<InstallMobileIcon />}
                   onClick={handleInstallClick}
-                  sx={{ borderRadius: 999 }}
+                  sx={{
+                    display: { xs: 'inline-flex', md: 'none' },
+                    borderRadius: 999,
+                    px: 1.5,
+                    py: 0.5,
+                    fontSize: '0.75rem',
+                  }}
                 >
                   Install
                 </Button>
               )}
-
-              {currentUser ? (
-                <>
-                  <Button
-                    onClick={(e) => setMenuAnchor(e.currentTarget)}
-                    sx={{
-                      borderRadius: 999,
-                      pl: 0.6,
-                      pr: 1.6,
-                      py: 0.4,
-                      bgcolor: 'rgba(198, 167, 94, 0.14)',
-                      border: '1px solid rgba(198, 167, 94, 0.35)',
-                      color: '#E8DCC8',
-                      gap: 1,
-                      '&:hover': { bgcolor: 'rgba(198, 167, 94, 0.24)' },
-                    }}
-                  >
-                    <Avatar
-                      sx={{
-                        width: 26,
-                        height: 26,
-                        bgcolor: '#C6A75E',
-                        color: '#1F2A44',
-                        fontSize: '0.75rem',
-                        fontWeight: 800,
-                      }}
-                    >
-                      {currentUser.name.charAt(0).toUpperCase()}
-                    </Avatar>
-                    <Typography variant="caption" fontWeight={700} noWrap sx={{ maxWidth: 110 }}>
-                      {currentUser.name.split(' ')[0]}
-                    </Typography>
-                  </Button>
-
-                  <Menu
-                    anchorEl={menuAnchor}
-                    open={Boolean(menuAnchor)}
-                    onClose={() => setMenuAnchor(null)}
-                    PaperProps={{
-                      sx: {
-                        mt: 1,
-                        minWidth: 200,
-                        bgcolor: '#0D1322',
-                        color: '#FFFFFF',
-                        border: '1px solid rgba(198, 167, 94, 0.3)',
-                      },
-                    }}
-                  >
-                    <Box sx={{ px: 2, py: 1 }}>
-                      <Typography variant="subtitle2" fontWeight={700}>
-                        {currentUser.name}
-                      </Typography>
-                      <Chip
-                        label={currentUser.role === 'scout' ? 'Scout / Org' : 'Athlete'}
-                        size="small"
-                        sx={{
-                          mt: 0.5,
-                          height: 20,
-                          fontSize: '0.68rem',
-                          bgcolor: 'rgba(198, 167, 94, 0.2)',
-                          color: '#C6A75E',
-                          fontWeight: 700,
-                        }}
-                      />
-                    </Box>
-                    <Divider sx={{ borderColor: 'rgba(198, 167, 94, 0.16)' }} />
-                    <MenuItem
-                      onClick={() => {
-                        setMenuAnchor(null);
-                        navigate(currentUser.role === 'scout' ? '/discover' : '/dashboard');
-                      }}
-                    >
-                      <DashboardIcon fontSize="small" sx={{ mr: 1.5, color: '#C6A75E' }} />
-                      {currentUser.role === 'scout' ? 'Scout Directory' : 'My Dashboard'}
-                    </MenuItem>
-                    <MenuItem onClick={handleLogout} sx={{ color: '#F87171' }}>
-                      <LogoutIcon fontSize="small" sx={{ mr: 1.5 }} />
-                      Sign Out
-                    </MenuItem>
-                  </Menu>
-                </>
-              ) : (
-                <Button
-                  component={RouterLink}
-                  to="/register"
-                  variant="contained"
-                  color="secondary"
-                  size="small"
-                  sx={{ borderRadius: 999, fontWeight: 700, px: 2.2, py: 0.8 }}
-                >
-                  Join / Sign In
-                </Button>
-              )}
             </Box>
-
-            {/* Right (Phone & Tablet): Quick Install Pill */}
-            {canShowInstall && (
-              <Button
-                variant="outlined"
-                color="secondary"
-                size="small"
-                startIcon={<InstallMobileIcon />}
-                onClick={handleInstallClick}
-                sx={{
-                  display: { xs: 'inline-flex', md: 'none' },
-                  borderRadius: 999,
-                  px: 1.5,
-                  py: 0.5,
-                  fontSize: '0.75rem',
-                }}
-              >
-                Install
-              </Button>
-            )}
           </motion.div>
         </Container>
       </Box>
@@ -373,13 +393,13 @@ export default function Navbar() {
         open={mobileOpen}
         onClose={handleDrawerToggle}
         sx={{ display: { md: 'none' } }}
-        PaperProps={{ sx: { bgcolor: '#0D1322', backgroundImage: 'none' } }}
+        PaperProps={{ sx: { bgcolor: 'var(--sf-paper)', backgroundImage: 'none' } }}
       >
         <Box
-          sx={{ width: 260, pt: 2, bgcolor: '#0D1322', height: '100%', color: '#FFFFFF' }}
+          sx={{ width: 260, pt: 2, bgcolor: 'var(--sf-paper)', height: '100%', color: 'var(--sf-ink)' }}
           onClick={handleDrawerToggle}
         >
-          <Typography variant="h6" fontWeight={800} color="#C6A75E" sx={{ px: 2.5, pb: 1.5 }}>
+          <Typography variant="h6" fontWeight={800} color="var(--sf-accent)" sx={{ px: 2.5, pb: 1.5 }}>
             SportFolio
           </Typography>
 
@@ -388,7 +408,7 @@ export default function Navbar() {
               <Typography variant="body2" fontWeight={700}>
                 {currentUser.name}
               </Typography>
-              <Typography variant="caption" color="#C6A75E">
+              <Typography variant="caption" color="var(--sf-accent)">
                 {currentUser.role === 'scout' ? 'Scout / Organisation' : 'Athlete'}
               </Typography>
             </Box>
@@ -407,7 +427,7 @@ export default function Navbar() {
                 <ListItemButton onClick={handleInstallClick}>
                   <ListItemText
                     primary="Install App"
-                    primaryTypographyProps={{ color: '#C6A75E', fontWeight: 600 }}
+                    primaryTypographyProps={{ color: 'var(--sf-accent)', fontWeight: 600 }}
                   />
                 </ListItemButton>
               </ListItem>
@@ -417,14 +437,14 @@ export default function Navbar() {
                 <ListItemButton onClick={handleLogout}>
                   <ListItemText
                     primary="Sign Out"
-                    primaryTypographyProps={{ color: '#F87171', fontWeight: 700 }}
+                    primaryTypographyProps={{ color: 'var(--sf-danger)', fontWeight: 700 }}
                   />
                 </ListItemButton>
               ) : (
                 <ListItemButton component={RouterLink} to="/register">
                   <ListItemText
                     primary="Join / Sign In"
-                    primaryTypographyProps={{ color: '#C6A75E', fontWeight: 700 }}
+                    primaryTypographyProps={{ color: 'var(--sf-accent)', fontWeight: 700 }}
                   />
                 </ListItemButton>
               )}
@@ -439,15 +459,15 @@ export default function Navbar() {
         onClose={() => setIosTipOpen(false)}
         PaperProps={{
           sx: {
-            bgcolor: '#0D1322',
-            color: '#FFFFFF',
+            bgcolor: 'var(--sf-paper)',
+            color: 'var(--sf-ink)',
             border: '1px solid rgba(198, 167, 94, 0.35)',
           },
         }}
       >
         <DialogTitle>Install SportFolio on iPhone / iPad</DialogTitle>
         <DialogContent>
-          <Typography variant="body2" sx={{ color: '#E8DCC8', lineHeight: 1.7 }}>
+          <Typography variant="body2" sx={{ color: 'var(--sf-copy)', lineHeight: 1.7 }}>
             Tap the <strong>Share</strong> icon in Safari&apos;s toolbar, then tap{' '}
             <strong>Add to Home Screen</strong> to install SportFolio as an app.
           </Typography>

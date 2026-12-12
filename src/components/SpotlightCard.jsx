@@ -48,8 +48,8 @@ export default function SpotlightCard({ children, sx = {}, dark = false }) {
           overflow: 'hidden',
           borderRadius: 4,
           p: { xs: 3, md: 3.5 },
-          bgcolor: dark ? 'rgba(19, 26, 43, 0.85)' : '#FFFFFF',
-          color: dark ? '#FFFFFF' : '#1F2A44',
+          bgcolor: dark ? 'rgb(var(--sf-panel-rgb) / 0.85)' : 'var(--sf-solid-card)',
+          color: dark ? 'var(--sf-ink)' : '#1F2A44',
           border: dark
             ? '1px solid rgba(198, 167, 94, 0.25)'
             : '1px solid rgba(31, 42, 68, 0.12)',
@@ -58,7 +58,7 @@ export default function SpotlightCard({ children, sx = {}, dark = false }) {
             : '0 10px 30px rgba(31, 42, 68, 0.06)',
           transition: 'border-color 0.3s ease',
           '&:hover': {
-            borderColor: '#C6A75E',
+            borderColor: 'var(--sf-accent)',
           },
           ...sx,
         }}

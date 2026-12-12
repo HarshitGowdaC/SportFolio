@@ -23,7 +23,7 @@ import VideocamIcon from '@mui/icons-material/Videocam';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import { useParams, Link as RouterLink } from 'react-router-dom';
-import { useAppContext } from '../context/AppContext';
+import { useAppContext } from '../context/useAppContext';
 import SpotlightCard from '../components/SpotlightCard';
 
 function getYouTubeEmbedUrl(url) {
@@ -34,22 +34,22 @@ function getYouTubeEmbedUrl(url) {
 }
 
 const dialogPaperSx = {
-  bgcolor: '#0D1322',
-  color: '#FFFFFF',
+  bgcolor: 'var(--sf-paper)',
+  color: 'var(--sf-ink)',
   border: '1px solid rgba(198, 167, 94, 0.3)',
 };
 
 const fieldSx = {
   '& .MuiOutlinedInput-root': {
-    color: '#FFFFFF',
-    bgcolor: 'rgba(255, 255, 255, 0.04)',
+    color: 'var(--sf-ink)',
+    bgcolor: 'rgb(var(--sf-wash-rgb) / 0.04)',
     borderRadius: 2,
     '& fieldset': { borderColor: 'rgba(198, 167, 94, 0.25)' },
     '&:hover fieldset': { borderColor: 'rgba(198, 167, 94, 0.55)' },
-    '&.Mui-focused fieldset': { borderColor: '#C6A75E' },
+    '&.Mui-focused fieldset': { borderColor: 'var(--sf-accent)' },
   },
-  '& .MuiInputLabel-root': { color: 'rgba(232, 220, 200, 0.72)' },
-  '& .MuiInputLabel-root.Mui-focused': { color: '#C6A75E' },
+  '& .MuiInputLabel-root': { color: 'var(--sf-muted)' },
+  '& .MuiInputLabel-root.Mui-focused': { color: 'var(--sf-accent)' },
 };
 
 export default function AthleteDetailPage() {
@@ -71,7 +71,7 @@ export default function AthleteDetailPage() {
 
   if (!athlete) {
     return (
-      <Box sx={{ position: 'relative', minHeight: '85vh', display: 'flex', alignItems: 'center', color: '#FFFFFF' }}>
+      <Box sx={{ position: 'relative', minHeight: '85vh', display: 'flex', alignItems: 'center', color: 'var(--sf-ink)' }}>
         <Container maxWidth="sm">
           <SpotlightCard dark sx={{ textAlign: 'center', py: 5 }}>
             <Typography variant="h5" gutterBottom>
@@ -101,13 +101,13 @@ export default function AthleteDetailPage() {
   };
 
   return (
-    <Box sx={{ position: 'relative', minHeight: '100vh', color: '#FFFFFF', py: 5 }}>
+    <Box sx={{ position: 'relative', minHeight: '100vh', color: 'var(--sf-ink)', py: 5 }}>
       <Container maxWidth="lg">
         <Button
           component={RouterLink}
           to="/discover"
           startIcon={<ArrowBackIcon />}
-          sx={{ mb: 2.5, color: '#E8DCC8' }}
+          sx={{ mb: 2.5, color: 'var(--sf-copy)' }}
         >
           Back to Discover
         </Button>
@@ -148,7 +148,7 @@ export default function AthleteDetailPage() {
                   <Typography variant="h4" fontWeight={700}>
                     {athlete.name}
                   </Typography>
-                  <VerifiedIcon sx={{ color: '#C6A75E', fontSize: 22 }} />
+                  <VerifiedIcon sx={{ color: 'var(--sf-accent)', fontSize: 22 }} />
                   <Chip
                     label={athlete.sport}
                     size="small"
@@ -157,14 +157,14 @@ export default function AthleteDetailPage() {
                   <Chip
                     label={athlete.ageGroup}
                     size="small"
-                    sx={{ bgcolor: 'rgba(232, 220, 200, 0.14)', color: '#E8DCC8' }}
+                    sx={{ bgcolor: 'rgb(var(--sf-copy-rgb) / 0.14)', color: 'var(--sf-copy)' }}
                   />
                 </Stack>
-                <Typography variant="body1" sx={{ color: '#E8DCC8', mt: 0.5 }}>
+                <Typography variant="body1" sx={{ color: 'var(--sf-copy)', mt: 0.5 }}>
                   {athlete.position || 'Athlete'} • Age {athlete.age}
                 </Typography>
-                <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mt: 1, color: 'rgba(232,220,200,0.8)' }}>
-                  <LocationOnIcon fontSize="small" sx={{ color: '#C6A75E' }} />
+                <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mt: 1, color: 'var(--sf-soft-copy)' }}>
+                  <LocationOnIcon fontSize="small" sx={{ color: 'var(--sf-accent)' }} />
                   <Typography variant="body2">
                     {athlete.village}, {athlete.district}
                     {athlete.state ? `, ${athlete.state}` : ''}
@@ -209,24 +209,24 @@ export default function AthleteDetailPage() {
         >
           <Stack spacing={3}>
             <SpotlightCard dark>
-              <Typography variant="h6" color="#C6A75E" gutterBottom>
+              <Typography variant="h6" color="var(--sf-accent)" gutterBottom>
                 Athletic Bio
               </Typography>
-              <Typography variant="body1" sx={{ color: 'rgba(232,220,200,0.82)', lineHeight: 1.7 }}>
+              <Typography variant="body1" sx={{ color: 'var(--sf-soft-copy)', lineHeight: 1.7 }}>
                 {athlete.bio || 'No bio provided.'}
               </Typography>
             </SpotlightCard>
 
             <SpotlightCard dark>
               <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2.5 }}>
-                <VideocamIcon sx={{ color: '#C6A75E' }} />
+                <VideocamIcon sx={{ color: 'var(--sf-accent)' }} />
                 <Typography variant="h6">
                   Skill Videos ({athlete.videos.length})
                 </Typography>
               </Stack>
 
               {athlete.videos.length === 0 ? (
-                <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.68)' }}>
+                <Typography variant="body2" sx={{ color: 'var(--sf-muted)' }}>
                   No skill videos uploaded yet.
                 </Typography>
               ) : (
@@ -244,7 +244,7 @@ export default function AthleteDetailPage() {
                         sx={{
                           p: 2,
                           borderRadius: 2.5,
-                          bgcolor: 'rgba(255,255,255,0.04)',
+                          bgcolor: 'rgb(var(--sf-wash-rgb) / 0.04)',
                           border: '1px solid rgba(198,167,94,0.18)',
                         }}
                       >
@@ -255,7 +255,7 @@ export default function AthleteDetailPage() {
                           <Chip
                             label={vid.type}
                             size="small"
-                            sx={{ bgcolor: 'rgba(198,167,94,0.18)', color: '#C6A75E', fontWeight: 600 }}
+                            sx={{ bgcolor: 'rgba(198,167,94,0.18)', color: 'var(--sf-accent)', fontWeight: 600 }}
                           />
                         </Box>
 
@@ -297,14 +297,14 @@ export default function AthleteDetailPage() {
           <Stack spacing={3}>
             <SpotlightCard dark>
               <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2.5 }}>
-                <EmojiEventsIcon sx={{ color: '#C6A75E' }} />
+                <EmojiEventsIcon sx={{ color: 'var(--sf-accent)' }} />
                 <Typography variant="h6">
                   Achievements ({athlete.achievements.length})
                 </Typography>
               </Stack>
 
               {athlete.achievements.length === 0 ? (
-                <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.68)' }}>
+                <Typography variant="body2" sx={{ color: 'var(--sf-muted)' }}>
                   No achievements recorded yet.
                 </Typography>
               ) : (
@@ -315,16 +315,18 @@ export default function AthleteDetailPage() {
                       sx={{
                         p: 2,
                         borderRadius: 2,
-                        bgcolor: 'rgba(255,255,255,0.04)',
+                        bgcolor: 'rgb(var(--sf-wash-rgb) / 0.04)',
                         borderLeft: '3px solid #C6A75E',
                       }}
                     >
                       <Typography variant="subtitle2" fontWeight={700}>
                         {ach.title}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: 'rgba(232,220,200,0.7)' }}>
-                        {ach.level} Level • {ach.year}
-                      </Typography>
+                      {(ach.level || ach.year) && (
+                        <Typography variant="caption" sx={{ color: 'var(--sf-muted)' }}>
+                          {[ach.level && `${ach.level} Level`, ach.year].filter(Boolean).join(' • ')}
+                        </Typography>
+                      )}
                     </Box>
                   ))}
                 </Stack>
@@ -332,16 +334,16 @@ export default function AthleteDetailPage() {
             </SpotlightCard>
 
             <SpotlightCard dark>
-              <Typography variant="subtitle1" fontWeight={700} color="#C6A75E" gutterBottom>
+              <Typography variant="subtitle1" fontWeight={700} color="var(--sf-accent)" gutterBottom>
                 Contact & Consent
               </Typography>
               {athlete.consentForContact ? (
-                <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.8)' }}>
+                <Typography variant="body2" sx={{ color: 'var(--sf-soft-copy)' }}>
                   This athlete has consented to trial invitations. Phone:{' '}
                   <strong>{athlete.phone}</strong>
                 </Typography>
               ) : (
-                <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.68)' }}>
+                <Typography variant="body2" sx={{ color: 'var(--sf-muted)' }}>
                   Direct contact details are hidden per athlete privacy preference.
                 </Typography>
               )}
@@ -395,7 +397,7 @@ export default function AthleteDetailPage() {
             </Stack>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => setInviteOpen(false)} sx={{ color: '#E8DCC8' }}>
+            <Button onClick={() => setInviteOpen(false)} sx={{ color: 'var(--sf-copy)' }}>
               Cancel
             </Button>
             <Button type="submit" variant="contained" color="secondary">

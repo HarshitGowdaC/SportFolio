@@ -28,23 +28,23 @@ import {
   STATES,
   STATES_AND_DISTRICTS,
   DISTRICTS,
-} from '../data/mockAthletes';
-import { useAppContext } from '../context/AppContext';
+} from '../data/sportCatalog';
+import { useAppContext } from '../context/useAppContext';
 import Interactive3DBackground from '../components/Interactive3DBackground';
 import SpotlightCard from '../components/SpotlightCard';
 
 const fieldSx = {
   '& .MuiOutlinedInput-root': {
-    color: '#FFFFFF',
-    bgcolor: 'rgba(13, 19, 34, 0.55)',
+    color: 'var(--sf-ink)',
+    bgcolor: 'rgb(var(--sf-paper-rgb) / 0.55)',
     borderRadius: 2,
     '& fieldset': { borderColor: 'rgba(198, 167, 94, 0.25)' },
     '&:hover fieldset': { borderColor: 'rgba(198, 167, 94, 0.55)' },
-    '&.Mui-focused fieldset': { borderColor: '#C6A75E' },
+    '&.Mui-focused fieldset': { borderColor: 'var(--sf-accent)' },
   },
-  '& .MuiInputLabel-root': { color: 'rgba(232, 220, 200, 0.72)' },
-  '& .MuiInputLabel-root.Mui-focused': { color: '#C6A75E' },
-  '& .MuiSelect-icon': { color: '#C6A75E' },
+  '& .MuiInputLabel-root': { color: 'var(--sf-muted)' },
+  '& .MuiInputLabel-root.Mui-focused': { color: 'var(--sf-accent)' },
+  '& .MuiSelect-icon': { color: 'var(--sf-accent)' },
 };
 
 const serifAccentSx = {
@@ -52,7 +52,7 @@ const serifAccentSx = {
   fontStyle: 'italic',
   fontWeight: 400,
   fontSize: '1.15em',
-  background: 'linear-gradient(135deg, #F3D778 0%, #C6A75E 100%)',
+  background: 'linear-gradient(135deg, var(--sf-accent-bright) 0%, var(--sf-accent) 100%)',
   WebkitBackgroundClip: 'text',
   WebkitTextFillColor: 'transparent',
 };
@@ -141,7 +141,7 @@ export default function DiscoverPage() {
   };
 
   return (
-    <Box sx={{ position: 'relative', minHeight: '100vh', color: '#FFFFFF', py: 5 }}>
+    <Box sx={{ position: 'relative', minHeight: '100vh', color: 'var(--sf-ink)', py: 5 }}>
       <Interactive3DBackground />
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
@@ -158,7 +158,7 @@ export default function DiscoverPage() {
             />
             <Typography
               variant="caption"
-              sx={{ color: '#E8DCC8', fontWeight: 600, letterSpacing: '0.16em' }}
+              sx={{ color: 'var(--sf-copy)', fontWeight: 600, letterSpacing: '0.16em' }}
             >
               SCOUTING DIRECTORY
             </Typography>
@@ -169,7 +169,7 @@ export default function DiscoverPage() {
               Talent.
             </Box>
           </Typography>
-          <Typography variant="body1" sx={{ color: 'rgba(232, 220, 200, 0.78)' }}>
+          <Typography variant="body1" sx={{ color: 'var(--sf-soft-copy)' }}>
             Filter verified athlete portfolios by sport, state, district, and age category.
           </Typography>
         </Box>
@@ -180,7 +180,7 @@ export default function DiscoverPage() {
             p: 3,
             mb: 4,
             borderRadius: 4,
-            bgcolor: 'rgba(13, 19, 34, 0.74)',
+            bgcolor: 'rgb(var(--sf-paper-rgb) / 0.74)',
             backdropFilter: 'blur(22px)',
             border: '1px solid rgba(198, 167, 94, 0.25)',
           }}
@@ -206,7 +206,7 @@ export default function DiscoverPage() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon sx={{ color: '#C6A75E' }} />
+                    <SearchIcon sx={{ color: 'var(--sf-accent)' }} />
                   </InputAdornment>
                 ),
               }}
@@ -288,21 +288,29 @@ export default function DiscoverPage() {
           </Box>
         </Box>
 
-        <Typography variant="caption" sx={{ color: '#C6A75E', fontWeight: 700, letterSpacing: '0.08em', display: 'block', mb: 2.5 }}>
+        <Typography variant="caption" sx={{ color: 'var(--sf-accent)', fontWeight: 700, letterSpacing: '0.08em', display: 'block', mb: 2.5 }}>
           SHOWING {filteredAthletes.length} OF {athletes.length} VERIFIED PROFILES
         </Typography>
 
         {filteredAthletes.length === 0 ? (
           <SpotlightCard dark sx={{ textAlign: 'center', py: 6 }}>
             <Typography variant="h5" gutterBottom>
-              No matching athletes found
+              {athletes.length ? 'No matching athletes found' : 'No athlete profiles yet'}
             </Typography>
-            <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.72)', mb: 3 }}>
-              Try clearing a filter or searching a different sport or state.
+            <Typography variant="body2" sx={{ color: 'var(--sf-muted)', mb: 3 }}>
+              {athletes.length
+                ? 'Try clearing a filter or searching a different sport or state.'
+                : 'Athlete profiles will appear here when athletes register.'}
             </Typography>
-            <Button variant="contained" color="secondary" onClick={handleClear}>
-              Show All Athletes
-            </Button>
+            {athletes.length > 0 ? (
+              <Button variant="contained" color="secondary" onClick={handleClear}>
+                Show All Athletes
+              </Button>
+            ) : (
+              <Button component={RouterLink} to="/register" variant="contained" color="secondary">
+                Create an Athlete Profile
+              </Button>
+            )}
           </SpotlightCard>
         ) : (
           <Box
@@ -359,9 +367,9 @@ export default function DiscoverPage() {
                               <Typography variant="h6" fontWeight={700} noWrap>
                                 {athlete.name}
                               </Typography>
-                              <VerifiedIcon sx={{ color: '#C6A75E', fontSize: 17 }} />
+                              <VerifiedIcon sx={{ color: 'var(--sf-accent)', fontSize: 17 }} />
                             </Stack>
-                            <Typography variant="body2" sx={{ color: '#E8DCC8' }} noWrap>
+                            <Typography variant="body2" sx={{ color: 'var(--sf-copy)' }} noWrap>
                               {athlete.position || 'Athlete'} • Age {athlete.age}
                             </Typography>
                           </Box>
@@ -371,18 +379,18 @@ export default function DiscoverPage() {
                           <Chip
                             label={athlete.sport}
                             size="small"
-                            sx={{ bgcolor: 'rgba(198,167,94,0.2)', color: '#C6A75E', fontWeight: 700 }}
+                            sx={{ bgcolor: 'rgba(198,167,94,0.2)', color: 'var(--sf-accent)', fontWeight: 700 }}
                           />
                           <Chip
                             label={athlete.ageGroup}
                             size="small"
-                            sx={{ bgcolor: 'rgba(232,220,200,0.1)', color: '#E8DCC8' }}
+                            sx={{ bgcolor: 'rgb(var(--sf-copy-rgb) / 0.1)', color: 'var(--sf-copy)' }}
                           />
                         </Stack>
 
                         <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 1.5 }}>
-                          <LocationOnIcon fontSize="small" sx={{ color: '#C6A75E' }} />
-                          <Typography variant="body2" sx={{ color: 'rgba(232,220,200,0.78)' }} noWrap>
+                          <LocationOnIcon fontSize="small" sx={{ color: 'var(--sf-accent)' }} />
+                          <Typography variant="body2" sx={{ color: 'var(--sf-soft-copy)' }} noWrap>
                             {athlete.village}, {athlete.district}
                             {athlete.state ? `, ${athlete.state}` : ''}
                           </Typography>
@@ -391,7 +399,7 @@ export default function DiscoverPage() {
                         <Typography
                           variant="body2"
                           sx={{
-                            color: 'rgba(232,220,200,0.68)',
+                            color: 'var(--sf-muted)',
                             display: '-webkit-box',
                             WebkitLineClamp: 2,
                             WebkitBoxOrient: 'vertical',
@@ -407,14 +415,14 @@ export default function DiscoverPage() {
                       <Box>
                         <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
                           <Stack direction="row" spacing={0.5} alignItems="center">
-                            <VideocamIcon fontSize="small" sx={{ color: '#C6A75E' }} />
-                            <Typography variant="caption" fontWeight={600} color="#E8DCC8">
+                            <VideocamIcon fontSize="small" sx={{ color: 'var(--sf-accent)' }} />
+                            <Typography variant="caption" fontWeight={600} color="var(--sf-copy)">
                               {athlete.videos.length} Videos
                             </Typography>
                           </Stack>
                           <Stack direction="row" spacing={0.5} alignItems="center">
-                            <EmojiEventsIcon fontSize="small" sx={{ color: '#C6A75E' }} />
-                            <Typography variant="caption" fontWeight={600} color="#E8DCC8">
+                            <EmojiEventsIcon fontSize="small" sx={{ color: 'var(--sf-accent)' }} />
+                            <Typography variant="caption" fontWeight={600} color="var(--sf-copy)">
                               {athlete.achievements.length} Achievements
                             </Typography>
                           </Stack>

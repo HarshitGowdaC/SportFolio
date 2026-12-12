@@ -1,0 +1,165 @@
+:root {
+  --sf-canvas: #070b14;
+  --sf-paper: #0d1322;
+  --sf-solid-card: #ffffff;
+  --sf-panel: #131a2b;
+  --sf-glow: #1d2b4a;
+  --sf-ink: #ffffff;
+  --sf-copy: #e8dcc8;
+  --sf-soft-copy: rgb(var(--sf-copy-rgb) / 0.8);
+  --sf-muted: rgb(var(--sf-copy-rgb) / 0.72);
+  --sf-accent: #c6a75e;
+  --sf-accent-bright: #f3d778;
+  --sf-danger: #f87171;
+  --sf-canvas-rgb: 7 11 20;
+  --sf-paper-rgb: 13 19 34;
+  --sf-panel-rgb: 19 26 43;
+  --sf-bar-rgb: 11 16 29;
+  --sf-copy-rgb: 232 220 200;
+  --sf-wash-rgb: 255 255 255;
+  color-scheme: dark;
+}
+
+:root[data-appearance='light'] {
+  --sf-canvas: #e6dac6;
+  --sf-paper: #f7eedf;
+  --sf-solid-card: #f7eedf;
+  --sf-panel: #eee2cf;
+  --sf-glow: #cfb999;
+  --sf-ink: #192538;
+  --sf-copy: #293749;
+  --sf-soft-copy: #344055;
+  --sf-muted: #3e495d;
+  --sf-control-border: #71604d;
+  --sf-accent: #634019;
+  --sf-accent-bright: #855625;
+  --sf-danger: #a32432;
+  --sf-canvas-rgb: 230 218 198;
+  --sf-paper-rgb: 247 238 223;
+  --sf-panel-rgb: 241 230 211;
+  --sf-bar-rgb: 247 238 223;
+  --sf-copy-rgb: 41 55 73;
+  --sf-wash-rgb: 31 42 68;
+  color-scheme: light;
+}
+
+:root[data-appearance='light'] .MuiButton-outlined:not(.Mui-disabled),
+:root[data-appearance='light'] .MuiOutlinedInput-root:not(.Mui-focused, .Mui-error, .Mui-disabled) .MuiOutlinedInput-notchedOutline {
+  border-color: var(--sf-control-border);
+}
+
+:root[data-appearance='light'] .MuiButton-root.Mui-disabled {
+  color: var(--sf-muted);
+}
+
+:root[data-appearance='light'] .MuiButton-contained.Mui-disabled {
+  background-color: var(--sf-panel);
+  box-shadow: inset 0 0 0 1px rgb(var(--sf-copy-rgb) / 0.18);
+}
+
+:root[data-appearance='light'] .MuiButtonBase-root.Mui-focusVisible {
+  outline: 2px solid var(--sf-accent);
+  outline-offset: 3px;
+}
+
+:root[data-appearance='light'] .MuiInputBase-input::placeholder {
+  color: var(--sf-muted);
+  opacity: 1;
+}
+
+.sf-appearance-toggle.MuiIconButton-root {
+  width: 62px;
+  height: 44px;
+  padding: 0;
+  border-radius: 22px;
+  color: var(--sf-accent);
+}
+
+.sf-appearance-toggle.Mui-focusVisible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.sf-appearance-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  width: 58px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid rgb(var(--sf-copy-rgb) / 0.28);
+  border-radius: 20px;
+  background: rgb(var(--sf-panel-rgb) / 0.86);
+}
+
+.sf-appearance-track .MuiSvgIcon-root {
+  width: 14px;
+  height: 14px;
+}
+
+.sf-appearance-thumb {
+  position: absolute;
+  inset: 2px auto auto 2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #171925;
+  background: #dec58e;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-appearance-toggle[aria-pressed='true'] .sf-appearance-thumb {
+  transform: translateX(28px);
+}
+
+:root[data-ink-transition]::view-transition {
+  pointer-events: none;
+}
+
+:root[data-ink-transition]::view-transition-group(root),
+:root[data-ink-transition]::view-transition-old(root) {
+  animation: none;
+}
+
+:root[data-ink-transition]::view-transition-old(root),
+:root[data-ink-transition]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+:root[data-ink-transition]::view-transition-new(root) {
+  z-index: 1;
+  mask-image: var(--sf-ink-mask);
+  mask-repeat: no-repeat;
+  mask-mode: alpha;
+  animation: sf-ink-wash 1400ms cubic-bezier(0.44, 0.04, 0.38, 1) both;
+}
+
+:root[data-ink-transition] .sf-appearance-thumb {
+  transition: none;
+}
+
+@keyframes sf-ink-wash {
+  from {
+    mask-size: 0 0;
+    mask-position: var(--sf-ink-x) var(--sf-ink-y);
+  }
+  to {
+    mask-size: calc(2 * var(--sf-ink-radius)) calc(2 * var(--sf-ink-radius));
+    mask-position: calc(var(--sf-ink-x) - var(--sf-ink-radius))
+      calc(var(--sf-ink-y) - var(--sf-ink-radius));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-appearance-thumb {
+    transition: none;
+  }
+
+  :root[data-ink-transition]::view-transition {
+    display: none;
+  }
+}
